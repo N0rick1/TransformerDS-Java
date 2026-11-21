@@ -1,0 +1,14 @@
+# Archivos compilados de Java
+*.class
+target/
+
+# Entorno virtual de Python
+.venv/
+
+# Modelos de inteligencia artificial
+modelo/huggingface/
+modelo/distilbert-emociones/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
