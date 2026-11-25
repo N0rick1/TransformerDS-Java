@@ -1,0 +1,729 @@
+{"text": "despiértame a las cinco de la mañana esta semana", "labels": 2}
+{"text": "el rosa es todo lo que necesitamos", "labels": 5}
+{"text": "y la oscuridad ha caído", "labels": 8}
+{"text": "olly apaga las luces en la habitación", "labels": 7}
+{"text": "está sucio aquí haz algo de ruido", "labels": 3}
+{"text": "aspira el pasillo", "labels": 3}
+{"text": "cancela mi alarma de las siete de la mañana", "labels": 1}
+{"text": "qué alarmas tengo yo puestas", "labels": 0}
+{"text": "dime mis alarmas", "labels": 0}
+{"text": "me gustan las canciones del barrio", "labels": 13}
+{"text": "pon las luces con un brillo más alto", "labels": 9}
+{"text": "cuál es el pronóstico de la semana", "labels": 17}
+{"text": "qué tiempo hace esta semana", "labels": 17}
+{"text": "dime el tiempo para esta semana", "labels": 17}
+{"text": "me gusta esta canción", "labels": 13}
+{"text": "juega de nuevo por favor", "labels": 16}
+{"text": "baja las luces", "labels": 6}
+{"text": "poner alarma despertador el jueves a las siete de la mañana", "labels": 2}
+{"text": "pon mi lista de reproducción de rock", "labels": 16}
+{"text": "enciende mi lista de reproducción y reproduce la tercera canción en la cola", "labels": 16}
+{"text": "borra la alarma que acabo de poner", "labels": 1}
+{"text": "cómo está el tiempo hoy", "labels": 17}
+{"text": "debería coger un paraguas mañana", "labels": 17}
+{"text": "pon música de mi lista de rock", "labels": 16}
+{"text": "estoy de humor para jazz ahora mismo y tú", "labels": 16}
+{"text": "olly toca un buen tema de mi cantante jazz favorito", "labels": 16}
+{"text": "tengamos las luces azules", "labels": 5}
+{"text": "cuál es el pronóstico del tiempo de hoy en madrid", "labels": 17}
+{"text": "enciende las luces de la cocina", "labels": 8}
+{"text": "enciende la aspiradora de limpieza", "labels": 3}
+{"text": "enciende la aspiradora", "labels": 3}
+{"text": "pon una playlist de nirvana", "labels": 16}
+{"text": "aleatorias canciones de coldplay", "labels": 16}
+{"text": "que tiempo hace", "labels": 17}
+{"text": "dime el tiempo de barcelona dentro de dos días", "labels": 17}
+{"text": "desactiva mi okug", "labels": 10}
+{"text": "activa mi enchufe", "labels": 11}
+{"text": "siete años", "labels": 16}
+{"text": "cómo está el estado del tiempo en madrid", "labels": 17}
+{"text": "me gustaría saber el tiempo en barcelona", "labels": 17}
+{"text": "lloverá mañana", "labels": 17}
+{"text": "va a llover mañana", "labels": 17}
+{"text": "pon la segunda canción de la cancion de anirudh", "labels": 16}
+{"text": "apague las luces", "labels": 7}
+{"text": "quiero que se guarde la música puedes hacerlo por mí", "labels": 13}
+{"text": "enciende el enchufe inteligente", "labels": 11}
+{"text": "reproducir una canción aleatoria de mi lista de reproducción", "labels": 16}
+{"text": "pon una canción retro en mi playlist", "labels": 16}
+{"text": "pon cualquier canción de rafael", "labels": 16}
+{"text": "elimina la primera alarma", "labels": 1}
+{"text": "empieza a tocar", "labels": 16}
+{"text": "puedes poner música rock durante la próxima hora", "labels": 16}
+{"text": "enciende el enchufe uno", "labels": 11}
+{"text": "apaga las luces en mi baño", "labels": 7}
+{"text": "apaga las luces del baño", "labels": 7}
+{"text": "cómo está el tiempo ahora mismo", "labels": 17}
+{"text": "abrir el archivo bad religion", "labels": 16}
+{"text": "inicia máquina de café", "labels": 4}
+{"text": "cambia las luces de la habitación a verde", "labels": 5}
+{"text": "cambia las luces a tenue", "labels": 6}
+{"text": "pon weekend", "labels": 16}
+{"text": "quién es el cantante de esta cancion", "labels": 14}
+{"text": "hace frío fuera", "labels": 17}
+{"text": "abrir canciones de antonio vega", "labels": 16}
+{"text": "qué alarmas hay puestas", "labels": 0}
+{"text": "conseguir marcas", "labels": 17}
+{"text": "poner una alarma a las nueve de la mañana", "labels": 2}
+{"text": "reproducir la canción cantada por rosalía", "labels": 16}
+{"text": "jugar mf doom cualquier cosa", "labels": 16}
+{"text": "apaga la alarma a las ocho de la mañana", "labels": 1}
+{"text": "cambia el color de la luz", "labels": 5}
+{"text": "pon todo por playlist", "labels": 16}
+{"text": "cuál es el tiempo actual", "labels": 17}
+{"text": "por favor borra la alarma despertador a las ocho de la mañana el próximo sábado", "labels": 2}
+{"text": "empieza la playlist", "labels": 16}
+{"text": "por favor pon la canción de alaska", "labels": 16}
+{"text": "por favor encienda la aspiradora", "labels": 3}
+{"text": "apaga las luces del cuarto", "labels": 7}
+{"text": "puedes bajar las luces", "labels": 6}
+{"text": "hola puedes por favor bajar las luces", "labels": 6}
+{"text": "resuma los detalles meteorológicos de la semana", "labels": 17}
+{"text": "apaga las luces", "labels": 7}
+{"text": "cuánto frío hace hoy fuera", "labels": 17}
+{"text": "quiero saber más sobre esta canción", "labels": 14}
+{"text": "cuál es el pronóstico del tiempo para esta semana", "labels": 17}
+{"text": "quiero escuchar la agradecido de los rosendo", "labels": 16}
+{"text": "pon bilando", "labels": 16}
+{"text": "play déjame amarte de ariana grande", "labels": 16}
+{"text": "pon canciones de amor", "labels": 16}
+{"text": "clima templado o fuerte", "labels": 17}
+{"text": "confirmar ajustes de mi alarma", "labels": 0}
+{"text": "cuál es la temperatura actual fuera", "labels": 17}
+{"text": "reproducir lista de reproducción de enrique iglesias", "labels": 16}
+{"text": "oye cuál es el tiempo previsto para mañana", "labels": 17}
+{"text": "pon en marcha la roomba", "labels": 3}
+{"text": "mis alarmas programadas", "labels": 0}
+{"text": "configuraciones de alarma", "labels": 0}
+{"text": "robot aspira la sala de estar ahora", "labels": 3}
+{"text": "guardar opinión", "labels": 13}
+{"text": "pon alarma a las ocho de la mañana", "labels": 2}
+{"text": "pon algo de música cristiana", "labels": 16}
+{"text": "haz que las luces de la casa sean de color ámbar a las seis de la tarde", "labels": 5}
+{"text": "por favor apaga las luces", "labels": 7}
+{"text": "por favor elimina mi alarma", "labels": 1}
+{"text": "me gusta mi cancion por favor a guarda esta", "labels": 13}
+{"text": "abre y pon música de mi playlist de correr", "labels": 16}
+{"text": "poner mi alarma a las siete de la mañana", "labels": 2}
+{"text": "enciende mi alarma de la mañana", "labels": 2}
+{"text": "cómo está el tiempo ahora mismo en madrid", "labels": 17}
+{"text": "incrementa el brillo de las luces", "labels": 9}
+{"text": "quiero luces más bajas", "labels": 6}
+{"text": "apaga la luz del salon", "labels": 7}
+{"text": "puedes apagar la luz", "labels": 7}
+{"text": "pon el creed de mi playlist de rock", "labels": 16}
+{"text": "baja as luces en el salon", "labels": 6}
+{"text": "necesito un buen llanto puedes tocarme canciones de rock tristes", "labels": 16}
+{"text": "enciende el robot aspirador", "labels": 3}
+{"text": "encender las luces del pasillo", "labels": 9}
+{"text": "sube el brillo de la pantalla a máximo", "labels": 9}
+{"text": "no pongas rock metal", "labels": 12}
+{"text": "puedes aumenta el brillo en la habitación", "labels": 9}
+{"text": "mi deseo es escuchar algo de música country", "labels": 16}
+{"text": "coordina todas las canciones del género pop", "labels": 16}
+{"text": "pon señorita de abraham mateo", "labels": 16}
+{"text": "después pon sorry de justin bieber", "labels": 16}
+{"text": "pon cómo siguiente loca de shakira", "labels": 16}
+{"text": "pon todas las canciones en modo aleatorio", "labels": 16}
+{"text": "necesito algo de rap", "labels": 16}
+{"text": "enciende la aspiradora", "labels": 3}
+{"text": "qué tan frío hará cada noche esta semana", "labels": 17}
+{"text": "quién canta la canción sobre un largo tren negro", "labels": 14}
+{"text": "quitar alarma de las tres de la tarde", "labels": 1}
+{"text": "olly cambia la luz a azul", "labels": 5}
+{"text": "pandora", "labels": 16}
+{"text": "cómo es más probable que esté el tiempo esta semana", "labels": 17}
+{"text": "está mi alarma programada para mañana por la mañana", "labels": 0}
+{"text": "quiero un café", "labels": 4}
+{"text": "dime el pronóstico del tiempo para hoy de aquí", "labels": 17}
+{"text": "iniciar la aplicación de música y reproducir una canción para mí", "labels": 16}
+{"text": "me gustan las canciones de julio iglesias por favor pon las", "labels": 13}
+{"text": "va a hacer bueno esta semana", "labels": 17}
+{"text": "por favor sube la luz no estoy a gusto así", "labels": 9}
+{"text": "por favor apaga la luz en la habitación de mi hijo", "labels": 7}
+{"text": "casi siempre presto atencion", "labels": 17}
+{"text": "normalmente presto atencion", "labels": 17}
+{"text": "por favor puedo tener el tiempo para mañana aquí en sevilla", "labels": 17}
+{"text": "puedes hacerme un poco de cafe olly", "labels": 4}
+{"text": "cambia las luces a azul olly", "labels": 5}
+{"text": "quisiera algunas luces rojas", "labels": 5}
+{"text": "reproducir las últimas canciones de rock con una calificación de cuatro o superior", "labels": 16}
+{"text": "borrar alarmas para mañana", "labels": 1}
+{"text": "apaga la alarma", "labels": 1}
+{"text": "cuánto calor hace en extremadura", "labels": 17}
+{"text": "juega slayer", "labels": 16}
+{"text": "qué alarmas tengo yo puestas", "labels": 0}
+{"text": "toca las últimas canciones de manolo garcía", "labels": 16}
+{"text": "enséñame los colores disponibles para la luz", "labels": 5}
+{"text": "qué temperatura hace fuera", "labels": 17}
+{"text": "recuérdame que me gusta esa canción", "labels": 13}
+{"text": "el sol está brillando con fuerza tendremos este tiempo el resto del día", "labels": 17}
+{"text": "pon mi lista de reproducción de improvisaciones de verano", "labels": 16}
+{"text": "cuál es el tiempo de mi ubicación esta semana", "labels": 17}
+{"text": "va a llover esta semana", "labels": 17}
+{"text": "enciende wemo", "labels": 11}
+{"text": "apaga las lamparas", "labels": 7}
+{"text": "enciende la aspiradora", "labels": 3}
+{"text": "va a estar soleado el próximo martes", "labels": 17}
+{"text": "explicación de la canción", "labels": 14}
+{"text": "a qué hora suenan mis alarmas", "labels": 0}
+{"text": "hay alguna alarma programada para hoy", "labels": 0}
+{"text": "cuándo va a llover la próxima vez", "labels": 17}
+{"text": "va a nevar mañana al mediodía", "labels": 17}
+{"text": "quiero ver todas mis alarmas programadas", "labels": 0}
+{"text": "reproducir solo toda la música publicada entre el año mil novecientos noventa y dos mil", "labels": 16}
+{"text": "quitar alarma del martes a las nueve de la mañana", "labels": 1}
+{"text": "qué música se está reproduciendo actualmente", "labels": 14}
+{"text": "la temperatura de mañana va a ser caliente sí o no", "labels": 17}
+{"text": "sí o no a que la temperatura de mañana va a ser calurosa", "labels": 17}
+{"text": "encuentra algo de jazz suave para mí", "labels": 16}
+{"text": "mi aspiradora debe encenderse de diez a once a. m . cada día", "labels": 3}
+{"text": "cambiar el modo de música a rock", "labels": 15}
+{"text": "pon alarma sólo el lunes por la mañana a las seis de la mañana", "labels": 2}
+{"text": "cuál es la temperatura mínima de alicante", "labels": 17}
+{"text": "oye por favor dime el nombre de esta canción que se está reproduciendo actualmente", "labels": 14}
+{"text": "qué piensas", "labels": 13}
+{"text": "te gusta la canción", "labels": 13}
+{"text": "apagar todas las luces", "labels": 7}
+{"text": "enciende las luces", "labels": 9}
+{"text": "apaga la alarma", "labels": 1}
+{"text": "siguiente cancion", "labels": 16}
+{"text": "por favor baja las luces", "labels": 6}
+{"text": "apagar el comedor", "labels": 7}
+{"text": "apagar el dormitorio principal", "labels": 7}
+{"text": "más luces por favor", "labels": 9}
+{"text": "título de la canción", "labels": 14}
+{"text": "título", "labels": 14}
+{"text": "empezar la lista de reproducción y poner música", "labels": 16}
+{"text": "por favor hazme café sin edulcorante", "labels": 4}
+{"text": "pon al álbum de el bicho", "labels": 16}
+{"text": "puedes poner la playlist de temas en bucle", "labels": 16}
+{"text": "cuando sonará mi alarma", "labels": 0}
+{"text": "pronóstico del tiempo ahora", "labels": 17}
+{"text": "gran canción para el viaje", "labels": 13}
+{"text": "agregar una canción a la lista en ejecución", "labels": 13}
+{"text": "despiértame a las cinco de la mañana", "labels": 2}
+{"text": "enciende la aspiradora", "labels": 3}
+{"text": "habrá una caída de temperatura esta noche", "labels": 17}
+{"text": "pon la canción título", "labels": 16}
+{"text": "limpia mi casa", "labels": 3}
+{"text": "cambia el color de la luz a rosa", "labels": 5}
+{"text": "hola google pon mi lista de reproducción wacky en mi aplicación gaana", "labels": 16}
+{"text": "poner alarma a las seis y media de la mañana", "labels": 2}
+{"text": "puedes encender las luces", "labels": 9}
+{"text": "puedes abrir mi itunes", "labels": 16}
+{"text": "pon rosalia", "labels": 16}
+{"text": "por favor pon trece", "labels": 16}
+{"text": "baja la luces de la cocina", "labels": 6}
+{"text": "haz un café ahora", "labels": 4}
+{"text": "qué canción está sonando", "labels": 14}
+{"text": "no quiero volver a escuchar esa canción nunca más", "labels": 12}
+{"text": "pon esa canción en mi lista de favoritos", "labels": 13}
+{"text": "quiero algo de música jazz", "labels": 16}
+{"text": "quiero más luz", "labels": 9}
+{"text": "aumenta la luz", "labels": 9}
+{"text": "alexa me gustaría escuchar cualquier música clásica excepto bach o schubert", "labels": 16}
+{"text": "dime el titulo de la musica actual", "labels": 14}
+{"text": "qué música está sonando en este momento", "labels": 14}
+{"text": "próxima jugada amor de verano", "labels": 16}
+{"text": "el color de la luz brillo bajo", "labels": 6}
+{"text": "despiertame", "labels": 2}
+{"text": "me voy a dormir ahora", "labels": 7}
+{"text": "pon una alarma para mañana a las seis de la mañana", "labels": 2}
+{"text": "despiértame en media hora", "labels": 2}
+{"text": "apaga mi alarma", "labels": 1}
+{"text": "quien es el cantante del hotel california", "labels": 14}
+{"text": "qué tiempo hace en mi ubicación ahora", "labels": 17}
+{"text": "tiempo en toledo", "labels": 17}
+{"text": "pon nacha pop la chica de ayer", "labels": 16}
+{"text": "apaga la luz de la cocina", "labels": 7}
+{"text": "no puedo encender las luces", "labels": 9}
+{"text": "necesito un jersey hoy", "labels": 17}
+{"text": "enseñame un color suave", "labels": 6}
+{"text": "luz de color para la habitación de estudio", "labels": 9}
+{"text": "dime que tiempo va hace en ciudad real ahora mismo", "labels": 17}
+{"text": "por favor pon canciones que yo he comprado y puesto en favoritos", "labels": 16}
+{"text": "necesito cambiar el color de las luces de mi casa a azul", "labels": 5}
+{"text": "comienza el cafe a las seis a. m.", "labels": 4}
+{"text": "apaga las luces ahora", "labels": 7}
+{"text": "alexa baja las luces a siete", "labels": 6}
+{"text": "cómo está el tiempo este viernes", "labels": 17}
+{"text": "cómo va a estar el tiempo mañana", "labels": 17}
+{"text": "añadir alarma para mañana por la mañana a las seis de la mañana", "labels": 2}
+{"text": "poner colores oscuros en lugar de claros en la casa", "labels": 5}
+{"text": "pon colores oscuros en lugar de claros en la casa", "labels": 5}
+{"text": "que tipo de música es", "labels": 14}
+{"text": "en qué película sale la música cuál es el nombre de la música", "labels": 14}
+{"text": "que canción hay en la radio", "labels": 14}
+{"text": "información canción", "labels": 14}
+{"text": "quien escribió esta canción", "labels": 14}
+{"text": "iniciar canciones de celine dion", "labels": 16}
+{"text": "no es una canción preciosa esta por favor guardala", "labels": 13}
+{"text": "dame más luz", "labels": 9}
+{"text": "busca más canciones de la malú", "labels": 16}
+{"text": "dime el pronóstico del tiempo para hoy de madrid", "labels": 17}
+{"text": "inicia el robot aspiradora", "labels": 3}
+{"text": "apaga la luz del cobertizo", "labels": 7}
+{"text": "cómo pongo la cafetera para hacer café", "labels": 4}
+{"text": "como enciendo el robot aspirador", "labels": 3}
+{"text": "pon rock clásico", "labels": 16}
+{"text": "alexa pon mi canción de rap y rock una tras otra", "labels": 16}
+{"text": "haz que luz de la habitación sea azul claro", "labels": 5}
+{"text": "pon las luces de la habitación rojas y las luces del pasillo de un color normal", "labels": 5}
+{"text": "que tiempo hace", "labels": 17}
+{"text": "cambia las luces de mi casa a verde", "labels": 5}
+{"text": "reproducir música al azar", "labels": 16}
+{"text": "por favor pon la alamar para el próximo viernes a las seis y media de la mañana", "labels": 2}
+{"text": "apaga mi enchufe wemo", "labels": 10}
+{"text": "pon mi lista de spotify de baile", "labels": 16}
+{"text": "apaga la luz del porche", "labels": 7}
+{"text": "sube el brillo", "labels": 9}
+{"text": "pon mi música favorita ahora", "labels": 16}
+{"text": "pronóstico del tiempo actual", "labels": 17}
+{"text": "voy a necesitar llevar chaqueta el próximo miércoles", "labels": 17}
+{"text": "puedes por favor crear un canal en pandora para aitana", "labels": 15}
+{"text": "me acorde de poner una alarma para recordarme mi próxima cita con el médico", "labels": 0}
+{"text": "está lloviendo esta noche", "labels": 17}
+{"text": "la temperatura va a ser igual o va a hacer más frío", "labels": 17}
+{"text": "apaga el enchufe", "labels": 10}
+{"text": "por favor pon música folk", "labels": 16}
+{"text": "escuchemos algo de indie rock", "labels": 16}
+{"text": "olly tengo ganas de bailar pon algo de rock north roll", "labels": 16}
+{"text": "necesito escuchar algunas canciones tristes hoy", "labels": 16}
+{"text": "apaga las luces", "labels": 7}
+{"text": "quiero escuchar neblina púrpura", "labels": 16}
+{"text": "pon en marcha una taza de café por favor", "labels": 4}
+{"text": "necesito una taza de café", "labels": 4}
+{"text": "olly pon música del género jazz", "labels": 16}
+{"text": "apaga las luces", "labels": 7}
+{"text": "suspender el uso de luces", "labels": 7}
+{"text": "debo coger un paraguas hoy", "labels": 17}
+{"text": "hay algún concierto próximo de", "labels": 13}
+{"text": "por favor pon algo de música jazz", "labels": 16}
+{"text": "alexa pon la canción over the rainbow", "labels": 16}
+{"text": "puedes hacer una taza de cafe", "labels": 4}
+{"text": "establece las luces del salon a cincuenta por ciento", "labels": 5}
+{"text": "por favor trae la máquina de café para hacerme un poco de café", "labels": 4}
+{"text": "olly dime mis alarmas", "labels": 0}
+{"text": "tiempo actual", "labels": 17}
+{"text": "por favor enciende la aspiradora", "labels": 3}
+{"text": "brillo noventa por ciento", "labels": 5}
+{"text": "reporte del tiempo semanal", "labels": 17}
+{"text": "pon si fuera ella luego", "labels": 16}
+{"text": "hay una alarma para las diez de la mañana", "labels": 0}
+{"text": "inicializar el robot aspirador", "labels": 3}
+{"text": "inicia la aspiradora", "labels": 3}
+{"text": "por favor pon esta canción de bruno mars", "labels": 16}
+{"text": "apaga las luces de la oficina", "labels": 7}
+{"text": "por favor cambia los colores de la luz a rojo", "labels": 5}
+{"text": "quitar alarma ajustada", "labels": 1}
+{"text": "cancelar alarma", "labels": 1}
+{"text": "pon canciones de la banda el barrio", "labels": 16}
+{"text": "puedes encenderme las luces por favor", "labels": 9}
+{"text": "recupera la luz para mi", "labels": 9}
+{"text": "odio esta canción", "labels": 12}
+{"text": "me encanta esta canción", "labels": 13}
+{"text": "quiero reproducir esta canción de nuevo", "labels": 16}
+{"text": "dime la temperatura", "labels": 17}
+{"text": "cambia el color de la luz a azul y apaga la luz de la cocina", "labels": 5}
+{"text": "apaga enchufe", "labels": 10}
+{"text": "como está el tiempo en valencia", "labels": 17}
+{"text": "apaga las luces", "labels": 7}
+{"text": "no pongas esta canción de nuevo", "labels": 12}
+{"text": "me encanta esta canción podrías guardarla en mi lista de bailar y recordar que me gusta", "labels": 13}
+{"text": "poner mi canción favorita del año pasado", "labels": 16}
+{"text": "pon algo del álbum de rosendo loco por incordiar", "labels": 16}
+{"text": "pon una canción al azar de mi lista de reproducción", "labels": 16}
+{"text": "hazme una taza de café con crema con sabor a caramelo salado", "labels": 4}
+{"text": "reproducir la pista uno de mi lista de reproducción de david bowie", "labels": 16}
+{"text": "tengo alguna alarma activa mañana a las seis de la mañana", "labels": 0}
+{"text": "me enseñas mis alarmas que tengo puestas yo", "labels": 0}
+{"text": "apaga las luces de mi cuarto", "labels": 7}
+{"text": "reproducir lista de reproducción", "labels": 16}
+{"text": "en qué año salió esta canción", "labels": 14}
+{"text": "deja de empezar el jugo", "labels": 11}
+{"text": "tasa cinco", "labels": 13}
+{"text": "oye olly puedes por favor hacerme un café cremoso", "labels": 4}
+{"text": "por favor ten en cuenta que me gusta el jazz y odio la disco", "labels": 13}
+{"text": "jugar poker face de lady gaga", "labels": 16}
+{"text": "pon poker face de lady gaga", "labels": 16}
+{"text": "poner una nueva alarma para esa hora", "labels": 2}
+{"text": "quiero una luz más baja", "labels": 6}
+{"text": "deberíamos esperar lluvia esta tarde", "labels": 17}
+{"text": "tocar música reggae", "labels": 16}
+{"text": "baja las luces por favor", "labels": 6}
+{"text": "apagar el enchufe wemo", "labels": 10}
+{"text": "cómo está el tiempo esta semana en bilbao", "labels": 17}
+{"text": "cómo está el pronóstico del tiempo para la semana", "labels": 17}
+{"text": "por favor activa mi cafetera por mí", "labels": 4}
+{"text": "por favor hazme una taza de cafe", "labels": 4}
+{"text": "por favor enciende mi cafetera", "labels": 4}
+{"text": "apaga el enchufe", "labels": 10}
+{"text": "reporte del tiempo para la hora treinta y tres mil siete cien y setenta", "labels": 17}
+{"text": "informe del tiempo de bilbao", "labels": 17}
+{"text": "no hay luces en la cocina", "labels": 7}
+{"text": "baja las luces a la mitad", "labels": 7}
+{"text": "haz que sea rojo aqui", "labels": 5}
+{"text": "por favor ponga mi alarma para las cinco p. m.", "labels": 2}
+{"text": "pon una versión en vivo de elton john", "labels": 16}
+{"text": "pon la cancion mas conocida de david bustamante", "labels": 16}
+{"text": "qué es el pronóstico de diez días", "labels": 17}
+{"text": "hay alguna previsión de lluvia o nieve esta semana", "labels": 17}
+{"text": "va a hacer buen tiempo este fin de semana", "labels": 17}
+{"text": "puedes configurar mi máquina de café para que me haga café a las siete de la mañana", "labels": 4}
+{"text": "cuántos grados hay fuera", "labels": 17}
+{"text": "nueva música pop", "labels": 16}
+{"text": "mejor música rap", "labels": 16}
+{"text": "eliminar la última alarma", "labels": 1}
+{"text": "va a llover el sábado", "labels": 17}
+{"text": "pon la cancion mas popular de antonio orozco", "labels": 16}
+{"text": "toca música ahora por favor", "labels": 16}
+{"text": "vamos a poner mi lista de canciones más reproducidas", "labels": 16}
+{"text": "cómo está el tiempo en cáceres", "labels": 17}
+{"text": "hay nieve en el pronóstico", "labels": 17}
+{"text": "reproduce solo mi lista", "labels": 16}
+{"text": "qué probabilidad de lluvias hay para hoy", "labels": 17}
+{"text": "por favor enciende las luces de mi terraza", "labels": 8}
+{"text": "por favor pon sacudirlo por taylor swift", "labels": 16}
+{"text": "cambia las luces de la sala de estar a verde y rojo", "labels": 5}
+{"text": "quiero que la luz sea un poco más roja", "labels": 5}
+{"text": "me gustaria escuchar música jazz", "labels": 16}
+{"text": "poner algo de led zepelín", "labels": 16}
+{"text": "puedes poner en la lista de reproducción de amor", "labels": 16}
+{"text": "pon una vez más", "labels": 16}
+{"text": "poner mi cafetera", "labels": 4}
+{"text": "por favor apaga las luces en el patio", "labels": 7}
+{"text": "cómo está el tiempo en barcelona", "labels": 17}
+{"text": "más brillante", "labels": 9}
+{"text": "hoy está soleado verdad", "labels": 17}
+{"text": "oye google ponme algo de música jazz", "labels": 16}
+{"text": "qué música crees que me gusta", "labels": 14}
+{"text": "me gustaría que el me gusta en la cocina sea de un color diferente", "labels": 5}
+{"text": "guarda todas las canciones que he escuchado más de una vez", "labels": 13}
+{"text": "enciende la lista de reproducción que yo he dedicado a la música rock", "labels": 16}
+{"text": "necesito una alarma para mañana a las cinco y media de la mañana", "labels": 2}
+{"text": "quiero una alarma para las tres hoy", "labels": 2}
+{"text": "luces al porcentaje", "labels": 5}
+{"text": "olly tengo yo una alarma programada para mañana", "labels": 0}
+{"text": "reproduce mi lista de reproducción comenzando desde abajo", "labels": 16}
+{"text": "por favor toca mi éxitos de rap de los noventa", "labels": 16}
+{"text": "me gustaría escuchar call me de aretha franklin después de esta canción", "labels": 16}
+{"text": "poner a los mejores amigos de yelawolf", "labels": 16}
+{"text": "cambia las luces a color rojo", "labels": 5}
+{"text": "que canción está sonando ahora", "labels": 14}
+{"text": "sabes el nombre de la canción que está sonando", "labels": 14}
+{"text": "levántame a las ocho de la mañana", "labels": 2}
+{"text": "aumenta las luces", "labels": 9}
+{"text": "háblame sobre las alarmas", "labels": 0}
+{"text": "deshabilita el enchufe inteligente", "labels": 10}
+{"text": "quiero apagar el enchufe inteligente ahora", "labels": 10}
+{"text": "poner la lista de reproducción de youtube con altura", "labels": 16}
+{"text": "pon mi lista de reproducción de amor de medianoche", "labels": 16}
+{"text": "dime el pronóstico del tiempo para alicante", "labels": 17}
+{"text": "apaga la luz del baño por favor", "labels": 7}
+{"text": "puntúa esta canción con cinco estrellas", "labels": 13}
+{"text": "por favor borrar la alarma programada para los días entre semana a las nueve", "labels": 1}
+{"text": "baja las luces", "labels": 6}
+{"text": "activa la roomba", "labels": 3}
+{"text": "qué tipo de tiempo hay en benalmádena málaga ahora mismo", "labels": 17}
+{"text": "por favor pon mi lista de reproducción de música rap favorita", "labels": 16}
+{"text": "quién canta la canción que estoy escuchando ahora mismo", "labels": 14}
+{"text": "cuál es la hora de despertador de mi alarma para mi vuelo de este fin de semana", "labels": 0}
+{"text": "dale más brillo a las lámparas", "labels": 9}
+{"text": "enumera lista alarmas actual", "labels": 0}
+{"text": "alguna alarma activa actualmente", "labels": 0}
+{"text": "ponme los éxitos del último año", "labels": 16}
+{"text": "quiero escuchar cualquier cancion que tenga un grammy este año", "labels": 16}
+{"text": "me gustaria escuchar una musica de baile y country", "labels": 16}
+{"text": "esta es una buena melodía anótalo en el archivo respectivo", "labels": 13}
+{"text": "qué temperatura hace", "labels": 17}
+{"text": "rap", "labels": 16}
+{"text": "por favor pon shape of you de said sheeran", "labels": 16}
+{"text": "por favor selecciona la primera canción en mi biblioteca de itunes", "labels": 16}
+{"text": "poner una alarma a las seis de la mañana", "labels": 2}
+{"text": "puedes hacer que se apaguen las luces", "labels": 7}
+{"text": "quitamos el polvo", "labels": 3}
+{"text": "deshazte de mis alarmas actuales", "labels": 1}
+{"text": "por favor apaga", "labels": 10}
+{"text": "apaga", "labels": 10}
+{"text": "pon pandora noventa fiesta de baile", "labels": 16}
+{"text": "pon la canción que yo escucho más", "labels": 16}
+{"text": "inicia la aspiradora", "labels": 3}
+{"text": "me gustaria escuchar algo de música rap", "labels": 16}
+{"text": "apaga las luces de la cocina", "labels": 7}
+{"text": "quiero poner una alarma cuando conduzca a casa mañana para recordar que debo pasar por la tienda y comprar comida", "labels": 2}
+{"text": "haz cafe", "labels": 4}
+{"text": "buena letra", "labels": 13}
+{"text": "apaga la luz del techo", "labels": 7}
+{"text": "como está el tiempo hoy en bilbao", "labels": 17}
+{"text": "pon mi playlist en modo aleatorio por favor", "labels": 16}
+{"text": "a qué hora tienes puesta la alarma", "labels": 0}
+{"text": "está mi alarma activada para clase de baile", "labels": 0}
+{"text": "dime el porcentaje de la posibilidad de lluvia en seattle washington por hoy", "labels": 17}
+{"text": "puedes poner imogen heap", "labels": 16}
+{"text": "qué alarmas tengo yo programadas para hoy", "labels": 0}
+{"text": "por favor por la cancion quiereme", "labels": 16}
+{"text": "apaga mi wifi", "labels": 10}
+{"text": "por favor revise el tiempo en menorca", "labels": 17}
+{"text": "apaga las luces en la cocina", "labels": 7}
+{"text": "activa la aspiradora y úsala", "labels": 3}
+{"text": "oye es posible que la configuración de luz actual", "labels": 5}
+{"text": "cómo llamarías al tipo de música que estamos escuchando", "labels": 14}
+{"text": "enciende wemo", "labels": 11}
+{"text": "quiero escuchar bulería de david bisbal", "labels": 16}
+{"text": "voy a poder cortar el césped esta noche", "labels": 17}
+{"text": "hay alguna previsión de lluvias la próxima semana", "labels": 17}
+{"text": "pon asereje de las ketchup", "labels": 16}
+{"text": "enciende la roomba", "labels": 3}
+{"text": "solo enciende la cafetera para hacerme un poco de café.", "labels": 4}
+{"text": "casa cambia todas las luces a azul", "labels": 5}
+{"text": "luces de casa azúl", "labels": 5}
+{"text": "casa puedes hacer todas las luces de casa azúl", "labels": 5}
+{"text": "cómo será el tiempo hoy", "labels": 17}
+{"text": "cambia a la siguiente canción de la lista", "labels": 15}
+{"text": "preparar cafe ahora", "labels": 4}
+{"text": "mi cafe esta frio por favor haz mas cafe", "labels": 4}
+{"text": "reproducir la canción aces high", "labels": 16}
+{"text": "aumenta el brillo en esta habitación", "labels": 9}
+{"text": "debería llevarme una chaqueta esta noche", "labels": 17}
+{"text": "haz que la luz de aquí sea más roja", "labels": 5}
+{"text": "pon la canción waka waka de shakira", "labels": 16}
+{"text": "hará menos de diez grados en madrid", "labels": 17}
+{"text": "habrá lluvia mañana en burgos", "labels": 17}
+{"text": "tengo que levantarme a las diez mañana", "labels": 2}
+{"text": "apaga las luces", "labels": 7}
+{"text": "dejar de operar luces", "labels": 7}
+{"text": "como es el tiempo donde estoy", "labels": 17}
+{"text": "dame algunos buenos sonidos", "labels": 16}
+{"text": "revisar todas las alarmas", "labels": 0}
+{"text": "cómo se está fuera hoy", "labels": 17}
+{"text": "qué tiempo hace ahora", "labels": 17}
+{"text": "qué tiempo hará mañana", "labels": 17}
+{"text": "voy a necesitar llevarme un paraguas hoy", "labels": 17}
+{"text": "cómo está el tiempo en bilbao", "labels": 17}
+{"text": "identifica la canción", "labels": 14}
+{"text": "qué chaqueta debería ponerme", "labels": 17}
+{"text": "como es el clima en san francisco", "labels": 17}
+{"text": "hacer café a las tres", "labels": 4}
+{"text": "inicia la cafetera a las tres", "labels": 4}
+{"text": "va a llover a las una de la tarde hoy", "labels": 17}
+{"text": "pon canciones", "labels": 16}
+{"text": "toca la canción siguiente", "labels": 16}
+{"text": "necesitaré limpiar mi camino de entrada esta mañana", "labels": 17}
+{"text": "dime el pronóstico del tiempo para esta semana", "labels": 17}
+{"text": "va a llover el martes", "labels": 17}
+{"text": "olly cambia el color de las luces", "labels": 5}
+{"text": "olly pronóstico del tiempo para hoy", "labels": 17}
+{"text": "pon la playlist para pasear al perro", "labels": 16}
+{"text": "oye olly me gusta la música de sigur ros", "labels": 13}
+{"text": "puedes hacer algo de cafe", "labels": 4}
+{"text": "que cancion es esta", "labels": 14}
+{"text": "pon mis favoritos", "labels": 16}
+{"text": "dime cuándo son las cinco de la tarde", "labels": 2}
+{"text": "la temperatura será más alta de cuarenta grados mañana", "labels": 17}
+{"text": "activa enchufe inteligente", "labels": 11}
+{"text": "enciende el nuevo enchufe inteligente", "labels": 11}
+{"text": "poner una alarma a las seis y media de la mañana", "labels": 2}
+{"text": "me gusta mucho esta canción", "labels": 13}
+{"text": "este es la mejor banda de música de la historia", "labels": 13}
+{"text": "por favor enumere todas mis alarmas", "labels": 0}
+{"text": "debería ponerme sandalias o zapatos con calcetines", "labels": 17}
+{"text": "sabes el tiempo", "labels": 17}
+{"text": "ponme una canción de van halen", "labels": 16}
+{"text": "no me despiertes mañana", "labels": 1}
+{"text": "va a llover el lunes", "labels": 17}
+{"text": "por favor dime que alarmas están encendidas", "labels": 0}
+{"text": "necesito una chaqueta", "labels": 17}
+{"text": "quiero cafe cada dia", "labels": 4}
+{"text": "enciende el enchufe de wemo", "labels": 11}
+{"text": "cambia las luces a un tono diferente", "labels": 5}
+{"text": "recuerda cómo me enamoré de esta canción", "labels": 13}
+{"text": "pon las luces rosa", "labels": 5}
+{"text": "reproduce toda la música de rafael", "labels": 16}
+{"text": "despiértame en treinta minutos", "labels": 2}
+{"text": "está mi alarma activada", "labels": 0}
+{"text": "como se está fuera", "labels": 17}
+{"text": "ingresar sugerencia de canción", "labels": 13}
+{"text": "guarda mi opinión sobre la canción de adele", "labels": 13}
+{"text": "baja las luces del techo", "labels": 6}
+{"text": "pon canciones de damas desnudas", "labels": 16}
+{"text": "temperatura fuera", "labels": 17}
+{"text": "apaga mi primera alarma", "labels": 1}
+{"text": "pon mi banda sonora", "labels": 16}
+{"text": "activa alarma a las tres y media de la tarde hoy", "labels": 2}
+{"text": "va a llover ahora", "labels": 17}
+{"text": "te gustaria verlo", "labels": 5}
+{"text": "musica tercer dia", "labels": 16}
+{"text": "hola quiero apagar mi enchufe wemo", "labels": 10}
+{"text": "pon no puedo sentir mi cara", "labels": 16}
+{"text": "sí me gusta guardar opiniones sobre la reproducción de canciones y qué jugador apoya esa canción", "labels": 13}
+{"text": "prepárame una taza de café", "labels": 4}
+{"text": "apaga los enchufes", "labels": 10}
+{"text": "añade esta canción para la próxima canción que se reproduce", "labels": 16}
+{"text": "a qué horas están ajustadas mis alarmas", "labels": 0}
+{"text": "necesitaré un paraguas esta semana", "labels": 17}
+{"text": "hacer lo de siempre", "labels": 4}
+{"text": "puedes hacer que la habitación sea más luminosa", "labels": 9}
+{"text": "puedes por favor hacer un cafe", "labels": 4}
+{"text": "por favor pon luz natural", "labels": 5}
+{"text": "cuánto frío hace hoy", "labels": 17}
+{"text": "cuál es el tiempo para esta semana", "labels": 17}
+{"text": "cómo está el tiempo ahora", "labels": 17}
+{"text": "poner mi alarma a las doce del mediodía", "labels": 2}
+{"text": "alexa por favor apaga las luces de la casa", "labels": 6}
+{"text": "apaga todos los dispositivos activos", "labels": 10}
+{"text": "pon una nueva alarma", "labels": 2}
+{"text": "por favor ponme canciones de los ochenta", "labels": 16}
+{"text": "cómo está el tiempo esta semana", "labels": 17}
+{"text": "nueva alarma a las seis de la mañana", "labels": 2}
+{"text": "cuál esl pronóstico del tiempo para el sábado", "labels": 17}
+{"text": "olly cancelar todas las alarmas para entrenamientos de futbol", "labels": 1}
+{"text": "no quiero ninguna alarma", "labels": 1}
+{"text": "nadie lo sabe", "labels": 16}
+{"text": "revisa si la alarma por defecto está establecida", "labels": 0}
+{"text": "encuentra canciones de mi playlist salsa", "labels": 16}
+{"text": "enciende la cafetera", "labels": 4}
+{"text": "por favor salta dos canciones", "labels": 15}
+{"text": "apaga la luz en el salón", "labels": 7}
+{"text": "olly apaga la luz en el salon", "labels": 7}
+{"text": "por favor pon la última canción del álbum abbas", "labels": 16}
+{"text": "podríais poner la canción de la artista madonna", "labels": 16}
+{"text": "podrías poner la canción de michael jackson", "labels": 16}
+{"text": "baja la intensidad de la luz", "labels": 6}
+{"text": "qué tipo de tiempo debería esperar esta semana", "labels": 17}
+{"text": "etiqueta esta canción con cinco estrellas", "labels": 13}
+{"text": "añade mi opinión a esta canción genial", "labels": 13}
+{"text": "baja mis luces al nivel mínimo de brillo", "labels": 6}
+{"text": "me gusta la musica", "labels": 13}
+{"text": "sis por favor apaga las luces en el baño", "labels": 7}
+{"text": "título de la canción", "labels": 14}
+{"text": "guardar esta canción en la lista de reproducción", "labels": 13}
+{"text": "es la canción de shakira", "labels": 14}
+{"text": "por favor toque solo música de mezcla pop", "labels": 16}
+{"text": "por favor pon solo una canción triste en el reproductor de música", "labels": 16}
+{"text": "fijar alarma", "labels": 2}
+{"text": "qué tiempo hará el veinte de marzo de dos mil diecisiete", "labels": 17}
+{"text": "por favor toca solo las canciones de malú", "labels": 16}
+{"text": "muestra el tiempo", "labels": 17}
+{"text": "rock", "labels": 16}
+{"text": "enciende la aspiradora y ahora limpia el salón", "labels": 3}
+{"text": "condición de baja refrigeración", "labels": 17}
+{"text": "tocar música techno", "labels": 16}
+{"text": "olly dame una luz tenue", "labels": 6}
+{"text": "poner la alarma a las seis a. m.", "labels": 2}
+{"text": "s", "labels": 16}
+{"text": "por favor apaga el enchufe", "labels": 10}
+{"text": "música", "labels": 16}
+{"text": "pon música", "labels": 16}
+{"text": "pondrás la música", "labels": 16}
+{"text": "va a llover luego", "labels": 17}
+{"text": "necesito un paraguas esta noche", "labels": 17}
+{"text": "me puedo poner mis chanclas hoy", "labels": 17}
+{"text": "tengo que llevarme gafas de sol", "labels": 17}
+{"text": "necesito que me levantes a las seis de la mañana", "labels": 2}
+{"text": "por favor enciende todas las luces", "labels": 9}
+{"text": "tiempo este momento", "labels": 17}
+{"text": "a qué hora debería irme a andar", "labels": 17}
+{"text": "la canción de fondo es genial", "labels": 13}
+{"text": "quien es la directora musical de esta canción", "labels": 14}
+{"text": "esta canción es de ed sheeran", "labels": 14}
+{"text": "quiero reggae", "labels": 16}
+{"text": "poner alarma a las nueve de la mañana el próximo domingo", "labels": 2}
+{"text": "establezca el brillo de la luminosidad de forma adecuada en la cocina", "labels": 9}
+{"text": "haz más brillantes las luces del salon", "labels": 9}
+{"text": "necesitaré una chaqueta que me cubra enteramente si hace demasiada tormenta esta noche", "labels": 17}
+{"text": "voy a necesitar calcetines calientes en invierno por la mañana", "labels": 17}
+{"text": "por favor apaga las luces", "labels": 7}
+{"text": "abre la temperatura", "labels": 17}
+{"text": "pon princesas de pereza", "labels": 16}
+{"text": "que hay en la radio ahora", "labels": 14}
+{"text": "cuál es el nombre de la pieza que está sonando", "labels": 14}
+{"text": "pon la canción anterior", "labels": 16}
+{"text": "alarma diez de la mañana", "labels": 2}
+{"text": "ponme música de los beatles", "labels": 16}
+{"text": "asegurarse de que tengo que levantarme alas seis de la mañana", "labels": 2}
+{"text": "preguntar por el tiempo de esta noche", "labels": 17}
+{"text": "apagar el enchufe wemo", "labels": 10}
+{"text": "toca para mí la musica de el barrio", "labels": 16}
+{"text": "debo llevar conmigo el impermeable ahora", "labels": 17}
+{"text": "pon mi playlist canciones de fiesta", "labels": 16}
+{"text": "opinión petabit", "labels": 13}
+{"text": "comienza a limpiar con la aspiradora", "labels": 3}
+{"text": "escuchar mis favoritos", "labels": 16}
+{"text": "enséñame el tiempo de mañana en esta zona", "labels": 17}
+{"text": "muestra el pronóstico de siete días para esta semana", "labels": 17}
+{"text": "haz más brillante la luz del pasillo", "labels": 9}
+{"text": "debería cambiar las cadenas de nieve de mi coche pronto", "labels": 17}
+{"text": "cómo está el clima en la capital", "labels": 17}
+{"text": "debería ponerme el impermeable antes de salir", "labels": 17}
+{"text": "pon la canción resistiré", "labels": 16}
+{"text": "asereje con las ketchup", "labels": 16}
+{"text": "dime el tiempo de esta semana", "labels": 17}
+{"text": "apaga el enchufe inteligente", "labels": 10}
+{"text": "cómo está el clima de madrid hoy", "labels": 17}
+{"text": "apaga por favor", "labels": 10}
+{"text": "mirar si tengo una alarma puesta a las seis de la mañana", "labels": 0}
+{"text": "reproducir la música", "labels": 15}
+{"text": "corta las canciones en esta música", "labels": 15}
+{"text": "haz un café por favor", "labels": 4}
+{"text": "pon una buena canción de mi lista de reproducción", "labels": 16}
+{"text": "la ciudad es más barata o más cara para vivir", "labels": 17}
+{"text": "qué segura es la ciudad en lo que respecta a la ley y el orden", "labels": 17}
+{"text": "quiero que me pongas rapsodia bohemia", "labels": 16}
+{"text": "yo tengo que programar una alarma para tener las tabletas a mediodía", "labels": 0}
+{"text": "ajusta la configuración de las luces un poco bajo", "labels": 6}
+{"text": "necesitaré mis botas de nieve esta tarde", "labels": 17}
+{"text": "quien es este en la radio", "labels": 14}
+{"text": "que artista es este", "labels": 14}
+{"text": "baja el brillo de las luces", "labels": 6}
+{"text": "va a ser una noche bochornosa", "labels": 17}
+{"text": "debería ponerme una sudadera o un abrigo para irme a trabajar hoy", "labels": 17}
+{"text": "necesitaré protector solar esta tarde", "labels": 17}
+{"text": "pon mis canciones favoritas", "labels": 16}
+{"text": "cafe", "labels": 4}
+{"text": "lloverá mañana", "labels": 17}
+{"text": "hey olly apaga la luz por favor", "labels": 7}
+{"text": "agregar la canción seleccionada", "labels": 16}
+{"text": "necesitaré protector solar más tarde", "labels": 17}
+{"text": "deje la luz encendida en el garage", "labels": 7}
+{"text": "pon música rap", "labels": 16}
+{"text": "por favor enciende la cafetera", "labels": 4}
+{"text": "haz cafe", "labels": 4}
+{"text": "hay tormentas probables hoy", "labels": 17}
+{"text": "apaga la luz del porche", "labels": 7}
+{"text": "apaga la luz de mi habitación a las nueve y media p. m.", "labels": 7}
+{"text": "crea una alarma para hoy a las diez a.m", "labels": 2}
+{"text": "debería abrir el techo solar", "labels": 17}
+{"text": "hay alguna alarma programada actualmente", "labels": 0}
+{"text": "oye qué tiempo va a hacer hoy en bilbao españa", "labels": 17}
+{"text": "almacenar opinión sobre la canción", "labels": 13}
+{"text": "información del tiempo de esta semana", "labels": 17}
+{"text": "me recomiendas un paraguas", "labels": 17}
+{"text": "averigua que canción es esta y dime el nombre", "labels": 14}
+{"text": "quiero saber el tiempo para hoy", "labels": 17}
+{"text": "limpia el suelo", "labels": 3}
+{"text": "borrar alarma", "labels": 1}
+{"text": "son las gafas de sol una buena opción para hoy", "labels": 17}
+{"text": "haz lo más brillante aquí", "labels": 9}
+{"text": "necesitaré un paraguas hoy", "labels": 17}
+{"text": "debería ponerme una chaqueta", "labels": 17}
+{"text": "cómo está el tiempo hoy", "labels": 17}
+{"text": "oye como está el tiempo hoy", "labels": 17}
+{"text": "qué tiempo hará el próximo miércoles", "labels": 17}
+{"text": "ponga una alarma repetida para recordar el evento de facebook que tengo que asistir en el siete de abril", "labels": 2}
+{"text": "pon alerta para las dos de la tarde", "labels": 2}
+{"text": "solo configure la alarma para recordatorio", "labels": 2}
+{"text": "pon una alarma para la reunión con jaime a las siete hoy", "labels": 2}
+{"text": "pon la cancion la macarena", "labels": 16}
+{"text": "poner hip hop de los noventa", "labels": 16}
+{"text": "ponme una canción alegre a través de tus altavoces", "labels": 16}
+{"text": "pon jingle bells", "labels": 16}
+{"text": "medios abiertos jugar cascabeles", "labels": 16}
+{"text": "podrías ponerme música clásica", "labels": 16}
+{"text": "pon canciones románticas", "labels": 16}
+{"text": "reanuda nacido para correr", "labels": 16}
+{"text": "reproducir y reproduce aleatoriamente todas las canciones de música lenta", "labels": 16}
+{"text": "olly necesito una bebida", "labels": 4}
+{"text": "necesito una bebida", "labels": 4}
+{"text": "me gustaría que encendieras la tele", "labels": 11}
+{"text": "cuáles son las canciones más populares de david bustamante", "labels": 14}

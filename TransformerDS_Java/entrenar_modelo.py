@@ -1,12 +1,11 @@
-"""Fine-tuning de DistilBERT para GoEmotions (9 etiquetas, multietiqueta).
 
-Ubicar este archivo en D:\\TransformerDS_Java, junto a preparar_datos.py.
+"""Entrenamiento de DistilBERT para MASSIVE en español.
 
-Prueba rapida (3 pasos):
-    .\\.venv\\Scripts\\python.exe entrenar_modelo.py --prueba
+Prueba rápida (3 pasos):
+    python entrenar_modelo.py --prueba
 
 Entrenamiento completo:
-    .\\.venv\\Scripts\\python.exe entrenar_modelo.py --completo
+    python entrenar_modelo.py --completo
 """
 
 import argparse
@@ -15,19 +14,32 @@ from pathlib import Path
 
 import numpy as np
 import torch
+
 from datasets import load_dataset
-from sklearn.metrics import f1_score, precision_score, recall_score
+from sklearn.metrics import (
+    accuracy_score,
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+)
+
 from transformers import (
     AutoModelForSequenceClassification,
     AutoTokenizer,
+    DataCollatorWithPadding,
     Trainer,
     TrainingArguments,
 )
 
+# Carpetas del proyecto.
 BASE = Path(__file__).resolve().parent
-DATOS = BASE / "data" / "goemotions-9"
-MODELO_BASE = BASE / "modelo" / "huggingface" / "distilbert-base-uncased"
-MODELO_FINAL = BASE / "modelo" / "distilbert-emociones"
+
+DATOS = BASE / "data" / "massive-es"
+
+MODELO_BASE = "distilbert/distilbert-base-multilingual-cased"
+
+MODELO_FINAL = BASE / "modelo" / "distilbert-massive-es"
 
 
 def comprobar_archivos():
@@ -36,95 +48,188 @@ def comprobar_archivos():
         DATOS / "validation.jsonl",
         DATOS / "test.jsonl",
         DATOS / "etiquetas.json",
-        MODELO_BASE / "config.json",
-        MODELO_BASE / "model.safetensors",
     ]
-    faltantes = [str(p) for p in necesarios if not p.is_file()]
+
+    faltantes = [
+        str(archivo)
+        for archivo in necesarios
+        if not archivo.is_file()
+    ]
+
     if faltantes:
         raise FileNotFoundError(
-            "Faltan archivos. Ejecuta preparar_datos.py o descarga DistilBERT:\n"
+            "Faltan archivos de MASSIVE:\n"
             + "\n".join(faltantes)
-        )
-    if not torch.cuda.is_available():
-        raise RuntimeError(
-            "CUDA no esta disponible. Verifica tu instalacion de PyTorch con CUDA "
-            "y el controlador NVIDIA (nvidia-smi)."
+            + "\nEjecuta preparar_datos.py primero."
         )
 
 
 def metricas(resultado):
     logits, etiquetas = resultado
-    probabilidades = 1.0 / (1.0 + np.exp(-np.clip(logits, -40, 40)))
-    predicciones = (probabilidades >= 0.5).astype(int)
-    etiquetas = np.asarray(etiquetas).astype(int)
+
+    if isinstance(logits, tuple):
+        logits = logits[0]
+
+    predicciones = np.argmax(logits, axis=-1)
+
     return {
-        "f1_micro": float(f1_score(etiquetas, predicciones, average="micro", zero_division=0)),
-        "f1_macro": float(f1_score(etiquetas, predicciones, average="macro", zero_division=0)),
-        "precision_micro": float(precision_score(etiquetas, predicciones, average="micro", zero_division=0)),
-        "recall_micro": float(recall_score(etiquetas, predicciones, average="micro", zero_division=0)),
+        "accuracy": float(
+            accuracy_score(etiquetas, predicciones)
+        ),
+        "f1_macro": float(
+            f1_score(
+                etiquetas,
+                predicciones,
+                average="macro",
+                zero_division=0,
+            )
+        ),
+        "precision_macro": float(
+            precision_score(
+                etiquetas,
+                predicciones,
+                average="macro",
+                zero_division=0,
+            )
+        ),
+        "recall_macro": float(
+            recall_score(
+                etiquetas,
+                predicciones,
+                average="macro",
+                zero_division=0,
+            )
+        ),
     }
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Entrenamiento multietiqueta TransformerDS")
-    modo = parser.add_mutually_exclusive_group(required=True)
-    modo.add_argument("--prueba", action="store_true", help="Solo 3 pasos de entrenamiento")
-    modo.add_argument("--completo", action="store_true", help="Entrenar y evaluar con todos los datos")
+    parser = argparse.ArgumentParser(
+        description="Entrenamiento TransformerDS con MASSIVE"
+    )
+
+    modo = parser.add_mutually_exclusive_group(
+        required=True
+    )
+
+    modo.add_argument(
+        "--prueba",
+        action="store_true",
+        help="Realizar solo 3 pasos de entrenamiento",
+    )
+
+    modo.add_argument(
+        "--completo",
+        action="store_true",
+        help="Entrenar y evaluar el modelo completo",
+    )
+
     args = parser.parse_args()
 
     comprobar_archivos()
-    print("GPU:", torch.cuda.get_device_name(0))
 
-    with (DATOS / "etiquetas.json").open(encoding="utf-8") as archivo:
+    # Comprobar si tenemos GPU.
+    usar_gpu = torch.cuda.is_available()
+
+    if usar_gpu:
+        print("GPU:", torch.cuda.get_device_name(0))
+    else:
+        print("GPU no disponible. Se utilizara CPU.")
+        print("El entrenamiento completo sera mas lento.")
+
+    # Cargar las intenciones preparadas.
+    with (DATOS / "etiquetas.json").open(
+        encoding="utf-8"
+    ) as archivo:
         etiquetas = json.load(archivo)
-    if len(etiquetas) != 9:
-        raise ValueError("Se esperaban 9 etiquetas en etiquetas.json")
 
-    tokenizer = AutoTokenizer.from_pretrained(str(MODELO_BASE), local_files_only=True)
-    modelo = AutoModelForSequenceClassification.from_pretrained(
-        str(MODELO_BASE),
-        num_labels=len(etiquetas),
-        problem_type="multi_label_classification",
-        id2label={i: etiqueta for i, etiqueta in enumerate(etiquetas)},
-        label2id={etiqueta: i for i, etiqueta in enumerate(etiquetas)},
-        local_files_only=True,
-    )
+    if not isinstance(etiquetas, list) or len(etiquetas) < 2:
+        raise ValueError(
+            "El archivo etiquetas.json no es valido."
+        )
 
+    cantidad_etiquetas = len(etiquetas)
+
+    print("Intenciones:", cantidad_etiquetas)
+
+    # Cargar los datos de MASSIVE.
     archivos = {
         "train": str(DATOS / "train.jsonl"),
         "validation": str(DATOS / "validation.jsonl"),
         "test": str(DATOS / "test.jsonl"),
     }
-    datos = load_dataset("json", data_files=archivos)
 
+    datos = load_dataset(
+        "json",
+        data_files=archivos,
+    )
+
+    print("Datos cargados correctamente.")
+
+    # Reducir los datos en modo prueba.
     if args.prueba:
-        datos["train"] = datos["train"].select(range(min(128, len(datos["train"]))))
-        datos["validation"] = datos["validation"].select(range(min(48, len(datos["validation"]))))
-
-    def tokenizar(lote):
-        return tokenizer(lote["text"], truncation=True, max_length=128)
-
-    datos = datos.map(tokenizar, batched=True, remove_columns=["text"])
-
-    def agrupar(ejemplos):
-        entradas = [
-            {clave: valor for clave, valor in ejemplo.items() if clave != "labels"}
-            for ejemplo in ejemplos
-        ]
-        lote = tokenizer.pad(entradas, padding=True, return_tensors="pt")
-        lote["labels"] = torch.tensor(
-            [ejemplo["labels"] for ejemplo in ejemplos], dtype=torch.float32
+        datos["train"] = datos["train"].select(
+            range(min(128, len(datos["train"])))
         )
-        return lote
 
-    carpeta_salida = BASE / "salidas" / ("prueba" if args.prueba else "entrenamiento")
+        datos["validation"] = datos["validation"].select(
+            range(min(48, len(datos["validation"])))
+        )
+
+    # Cargar DistilBERT multilingue.
+    print("Cargando DistilBERT multilingue...")
+
+    tokenizer = AutoTokenizer.from_pretrained(
+        MODELO_BASE
+    )
+
+    modelo = AutoModelForSequenceClassification.from_pretrained(
+        MODELO_BASE,
+        num_labels=cantidad_etiquetas,
+        problem_type="single_label_classification",
+        id2label={
+            i: nombre
+            for i, nombre in enumerate(etiquetas)
+        },
+        label2id={
+            nombre: i
+            for i, nombre in enumerate(etiquetas)
+        },
+    )
+
+    # Convertir textos a tokens.
+    def tokenizar(lote):
+        return tokenizer(
+            lote["text"],
+            truncation=True,
+            max_length=128,
+        )
+
+    datos = datos.map(
+        tokenizar,
+        batched=True,
+        remove_columns=["text"],
+    )
+
+    # Preparar los lotes para el entrenamiento.
+    agrupador = DataCollatorWithPadding(
+        tokenizer=tokenizer
+    )
+
+    carpeta_salida = BASE / "salidas" / (
+        "prueba_massive"
+        if args.prueba
+        else "entrenamiento_massive"
+    )
+
+    # Configuracion general.
     opciones = dict(
         output_dir=str(carpeta_salida),
-        per_device_train_batch_size=2,
-        per_device_eval_batch_size=4,
-        gradient_accumulation_steps=8,
+        per_device_train_batch_size=4,
+        per_device_eval_batch_size=8,
+        gradient_accumulation_steps=4,
         learning_rate=2e-5,
-        fp16=True,
+        fp16=usar_gpu,
         report_to="none",
         dataloader_num_workers=0,
         seed=42,
@@ -138,45 +243,131 @@ def main():
             save_strategy="no",
             logging_steps=1,
         )
+
     else:
         opciones.update(
-            num_train_epochs=2,
+            num_train_epochs=3,
             eval_strategy="epoch",
             save_strategy="epoch",
             save_total_limit=2,
             load_best_model_at_end=True,
-            metric_for_best_model="eval_f1_micro",
+            metric_for_best_model="eval_f1_macro",
             greater_is_better=True,
-            logging_steps=100,
-            warmup_steps=50,
+            logging_steps=50,
+            warmup_ratio=0.1,
         )
 
+    # Crear el entrenador.
     entrenador = Trainer(
         model=modelo,
         args=TrainingArguments(**opciones),
         train_dataset=datos["train"],
         eval_dataset=datos["validation"],
-        data_collator=agrupar,
+        data_collator=agrupador,
         processing_class=tokenizer,
         compute_metrics=None if args.prueba else metricas,
     )
 
-    print("Iniciando", "PRUEBA (3 pasos)" if args.prueba else "ENTRENAMIENTO COMPLETO")
+    if args.prueba:
+        print("INICIANDO PRUEBA DE MASSIVE")
+    else:
+        print("INICIANDO ENTRENAMIENTO COMPLETO")
+
     entrenador.train()
 
     if args.prueba:
-        print("PRUEBA FINALIZADA CORRECTAMENTE. Aun no se guardo un modelo entrenado.")
+        print("PRUEBA FINALIZADA CORRECTAMENTE")
+        print("El modelo definitivo aun no se ha guardado.")
         return
 
-    print("Evaluando con el conjunto de prueba (no usado para entrenar)...")
-    resultados = entrenador.evaluate(eval_dataset=datos["test"], metric_key_prefix="test")
-    MODELO_FINAL.mkdir(parents=True, exist_ok=True)
+    # Evaluar con datos que no se utilizaron
+    # durante el entrenamiento.
+    print("Evaluando con el conjunto de prueba...")
+
+    resultado = entrenador.predict(
+        datos["test"],
+        metric_key_prefix="test",
+    )
+
+    resultados = {
+        clave: float(valor)
+        for clave, valor in resultado.metrics.items()
+    }
+
+    logits = resultado.predictions
+
+    if isinstance(logits, tuple):
+        logits = logits[0]
+
+    predicciones = np.argmax(logits, axis=-1)
+
+    # Crear la matriz de confusion.
+    matriz = confusion_matrix(
+        resultado.label_ids,
+        predicciones,
+        labels=list(range(cantidad_etiquetas)),
+    )
+
+    MODELO_FINAL.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    # Guardar el Transformer entrenado.
     entrenador.save_model(str(MODELO_FINAL))
     tokenizer.save_pretrained(str(MODELO_FINAL))
-    with (MODELO_FINAL / "resultados_test.json").open("w", encoding="utf-8") as archivo:
-        json.dump(resultados, archivo, ensure_ascii=False, indent=2)
-    print("MODELO ENTRENADO GUARDADO EN:", MODELO_FINAL)
-    print("F1 micro en test:", resultados.get("test_f1_micro"))
+
+    # Guardar las etiquetas utilizadas.
+    with (MODELO_FINAL / "etiquetas.json").open(
+        "w",
+        encoding="utf-8",
+    ) as archivo:
+        json.dump(
+            etiquetas,
+            archivo,
+            ensure_ascii=False,
+            indent=2,
+        )
+
+    # Guardar las metricas finales.
+    with (MODELO_FINAL / "resultados_test.json").open(
+        "w",
+        encoding="utf-8",
+    ) as archivo:
+        json.dump(
+            resultados,
+            archivo,
+            ensure_ascii=False,
+            indent=2,
+        )
+
+    # Guardar la matriz de confusion.
+    with (MODELO_FINAL / "matriz_confusion.json").open(
+        "w",
+        encoding="utf-8",
+    ) as archivo:
+        json.dump(
+            {
+                "etiquetas": etiquetas,
+                "matriz": matriz.tolist(),
+            },
+            archivo,
+            ensure_ascii=False,
+            indent=2,
+        )
+
+    print("ENTRENAMIENTO COMPLETADO")
+    print("Modelo guardado en:", MODELO_FINAL)
+
+    print(
+        "Accuracy:",
+        resultados.get("test_accuracy"),
+    )
+
+    print(
+        "F1 macro:",
+        resultados.get("test_f1_macro"),
+    )
 
 
 if __name__ == "__main__":

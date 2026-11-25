@@ -1,0 +1,20 @@
+[
+  "alarm_query",
+  "alarm_remove",
+  "alarm_set",
+  "iot_cleaning",
+  "iot_coffee",
+  "iot_hue_lightchange",
+  "iot_hue_lightdim",
+  "iot_hue_lightoff",
+  "iot_hue_lighton",
+  "iot_hue_lightup",
+  "iot_wemo_off",
+  "iot_wemo_on",
+  "music_dislikeness",
+  "music_likeness",
+  "music_query",
+  "music_settings",
+  "play_music",
+  "weather_query"
+]
