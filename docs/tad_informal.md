@@ -1,6 +1,5 @@
 # TAD informal: RepositorioMuestras
 
-> Responsable: Merma Larota Wilian Antony
 > Implementación: `RepositorioEnlazado` (lista enlazada simple con nodos propios)
 
 ## 1. Propósito
