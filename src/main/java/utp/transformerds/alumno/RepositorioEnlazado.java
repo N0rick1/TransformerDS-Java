@@ -51,7 +51,15 @@ public final class RepositorioEnlazado implements Estructuras.Repositorio {
         return nodo == null ? null : nodo.muestra;
     }
     public boolean eliminar(String id) { throw pendiente(); }
-    public Muestra[] recorrer() { throw pendiente(); }
+
+    public Muestra[] recorrer() {
+        Muestra[] copia = new Muestra[tamano];
+        int i = 0;
+        for (Nodo actual = cabeza; actual != null; actual = actual.siguiente) {
+            copia[i++] = actual.muestra;
+        }
+        return copia;
+    }
 
     private static UnsupportedOperationException pendiente() {
         return new UnsupportedOperationException("Completa RepositorioEnlazado.java");
