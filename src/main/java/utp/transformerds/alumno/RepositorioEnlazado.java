@@ -46,7 +46,10 @@ public final class RepositorioEnlazado implements Estructuras.Repositorio {
         return null;
     }
 
-    public Muestra buscar(String id) { throw pendiente(); }
+    public Muestra buscar(String id) {
+        Nodo nodo = buscarNodo(id);
+        return nodo == null ? null : nodo.muestra;
+    }
     public boolean eliminar(String id) { throw pendiente(); }
     public Muestra[] recorrer() { throw pendiente(); }
 
