@@ -21,8 +21,31 @@ public final class RepositorioEnlazado implements Estructuras.Repositorio {
         return tamano;
     }
 
-    // Pasos siguientes (aún pendientes)
-    public boolean insertar(Muestra muestra) { throw pendiente(); }
+    public boolean insertar(Muestra muestra) {
+        if (buscarNodo(muestra.id()) != null) {
+            return false;
+        }
+        Nodo nuevo = new Nodo(muestra);
+        if (cabeza == null) {
+            cabeza = nuevo;
+            cola = nuevo;
+        } else {
+            cola.siguiente = nuevo;
+            cola = nuevo;
+        }
+        tamano++;
+        return true;
+    }
+
+    private Nodo buscarNodo(String id) {
+        for (Nodo actual = cabeza; actual != null; actual = actual.siguiente) {
+            if (actual.muestra.id().equals(id)) {
+                return actual;
+            }
+        }
+        return null;
+    }
+
     public Muestra buscar(String id) { throw pendiente(); }
     public boolean eliminar(String id) { throw pendiente(); }
     public Muestra[] recorrer() { throw pendiente(); }
