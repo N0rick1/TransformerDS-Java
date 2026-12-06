@@ -122,23 +122,32 @@ prefabricadas para su almacenamiento.
 
 ## 7. Evaluación del modelo
 
-El rendimiento del modelo se evalúa mediante:
+Se entrenó y evaluó el modelo con las estructuras del equipo (`--ds alumno`).
+Para la corrida se usó la implementación de `RepositorioEnlazado.java` de
+`origin/respaldo-main-local` (commit `994cbd2`).
+El ajuste usó la semilla 42, 960 muestras de entrenamiento, 191 de validación,
+14 épocas, lotes de 16 y una tasa de aprendizaje de 0.0015.
 
-- Exactitud (Accuracy).
-- Precisión.
-- Recall.
-- Macro-F1.
-- Matriz de confusión.
-- Historial de validación.
+```sh
+java Compilar.java
+java -jar transformer-ds.jar entrenar --ds alumno --semilla 42 --salida results
+java -jar transformer-ds.jar evaluar --ds alumno --modelo results/modelo.tds --salida results
+```
 
-El README del proyecto reporta como referencia una
-exactitud de 91.79 % y un macro-F1 de 0.9167, utilizando
-la semilla 42 sobre 280 muestras de prueba.
+El macro-F1 de validación subió de **0.0804** en la época 0 a **0.95324926**
+en la época 14. Se seleccionó la época 14 por obtener el mayor macro-F1 de
+validación, con **95.29 %** de exactitud y una pérdida de **0.2523**.
+[Historial de validación](../results/historial_validacion.csv)
 
-Estos valores corresponden a la ejecución de referencia.
-Los resultados de nuestra propia implementación se
-registrarán después de ejecutar el entrenamiento y la
-evaluación con las estructuras del equipo.
+En las 280 muestras de prueba, el modelo acertó **257** y obtuvo una exactitud
+de **91.79 %**, un macro-F1 de **0.9167** y una pérdida de **0.3173**.
+`cooking_recipe` obtuvo el menor F1 por clase (0.8542) y `email_sendemail`
+obtuvo el mayor (0.9895). [Métricas globales y por clase](../results/metrics.json)
+
+Las confusiones más frecuentes fueron `alarm_set` predicha como `calendar_set`
+y `weather_query` predicha como `cooking_recipe`, con cuatro casos cada una.
+La matriz muestra las etiquetas reales en las filas y las predichas en las
+columnas. [Matriz de confusión](../results/confusion_matrix.csv)
 
 ## 8. Referencias
 
