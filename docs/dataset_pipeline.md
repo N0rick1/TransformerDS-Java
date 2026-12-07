@@ -149,6 +149,26 @@ y `weather_query` predicha como `cooking_recipe`, con cuatro casos cada una.
 La matriz muestra las etiquetas reales en las filas y las predichas en las
 columnas. [Matriz de confusión](../results/confusion_matrix.csv)
 
+**Por qué se confunden (hipótesis a partir de los 23 errores del test).**
+Son 23 de 280 casos y las confusiones principales se explican así:
+
+- `alarm_set` → `calendar_set` (4): son frases como «tengo que levantarme a las
+  diez mañana» o «despiértame en treinta minutos», con horas y fechas pero sin la
+  palabra «alarma». Ese vocabulario temporal también aparece en las solicitudes
+  de calendario, así que las dos clases se solapan.
+- `weather_query` → `cooking_recipe` (4): varias son consultas indirectas («me
+  recomiendas un paraguas», «debería ponerme sandalias o zapatos con calcetines»)
+  sin términos como «clima» o «lluvia». Otras tienen texto ambiguo o poco
+  relacionado con el clima («conseguir marcas»), posible ruido de la etiqueta.
+- `cooking_recipe` → `play_music` / `weather_query` (3 y 3): frases cortas o con
+  platos regionales poco frecuentes («marmitako», «tarta de santiago», «debe ser
+  el gusto»), o que mencionan videos («videos de youtube… comidas italianas»).
+
+Causa probable común: el encoder didáctico (1 capa, 2 cabezas, dimensión 24) y
+solo 960 muestras de entrenamiento aprenden bien las palabras frecuentes, pero
+fallan cuando la frase no contiene la palabra clave de su clase. Es una
+interpretación de los ejemplos, no una prueba causal.
+
 ## 8. Referencias
 
 - Amazon. MASSIVE Dataset.

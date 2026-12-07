@@ -19,7 +19,7 @@ Los costos son del peor caso salvo que se indique otra cosa.
 | | copia | O(K²) simple, O(K) multi | Copia profunda de K×K o K×4 |
 | `IndiceAbb` | insertar / buscar / eliminar | O(h) | h = O(log n) si está balanceado, **O(n) en el peor caso** (IDs ascendentes) |
 | | enOrden | O(n) | Visita cada nodo una vez |
-| | altura | O(n) o O(1) | Depende de si se calcula o se guarda |
+| | altura | **O(n)** | No se guarda: se calcula recorriendo todos los nodos por niveles (O(n) tiempo y espacio) |
 | `IndiceAvl` | insertar / buscar / eliminar | **O(log n)** | h ≤ 1.44·log₂(n+2), siempre |
 | | rotación simple o doble | O(1) | Cambio de un número fijo de punteros y alturas |
 | | enOrden | O(n) | Una visita por nodo |
