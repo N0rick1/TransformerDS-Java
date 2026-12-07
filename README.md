@@ -2,40 +2,61 @@
 
 **UTP · Algoritmos y Estructuras de Datos**
 
-Clasifica solicitudes de un asistente en español. El motor de IA está listo para ejecutar. El equipo implementa y conecta sus propias estructuras con los contratos del proyecto.
+Clasifica solicitudes de un asistente en español. El motor de IA está listo para ejecutar y el equipo implementó las siete estructuras de datos que se conectan a él con los contratos del proyecto. Arquitectura y diagramas en [docs/arquitectura.md](docs/arquitectura.md).
 
-## Primer arranque
+## Requisitos y primer arranque
 
-1. Descomprime el ZIP.
-2. Abre PowerShell, CMD o la terminal del IDE en la carpeta que contiene `transformer-ds.jar`.
-3. Comprueba que tienes Java 17 o superior y ejecuta la demo.
+Necesitas un **JDK 17 o superior** (`java -version` y `javac -version`). El proyecto usa solo la biblioteca estándar. El repositorio no incluye el JAR: se genera con `Compilar.java`.
 
 ```text
-java -version
+java Compilar.java
 java -jar transformer-ds.jar demo
 ```
 
 La demo funciona sin conexión, en CPU. Carga el encoder preentrenado, ajusta sus pesos junto con la cabeza de clasificación, selecciona una época con validación y evalúa la prueba reservada. Luego pasa tres solicitudes por la cola y consulta el historial y los índices.
 
-La corrida de referencia con semilla 42 obtuvo **91.79 % de exactitud** y **0.9167 de macro-F1** en los **280 casos** de prueba del subconjunto incluido. Son resultados de esa configuración y de seis intenciones.
+La corrida de referencia con semilla 42 obtuvo **91.79 % de exactitud** y **0.9167 de macro-F1** en los **280 casos** de prueba del subconjunto incluido. Con `--ds alumno` se obtiene el mismo resultado.
 
-## Compilar al editar el código
-
-Usa un **JDK 17 o superior** y ejecuta desde esta misma carpeta. El proyecto utiliza la biblioteca estándar de Java.
-
-```text
-java Compilar.java
-java -jar transformer-ds.jar verificar
-```
-
-El ZIP incluye un JAR listo para la primera ejecución. `Compilar.java` lo reconstruye a partir del código fuente. Las siete pruebas de estructuras empiezan pendientes. Reportan una línea por estructura y código de salida 2 mientras quede alguna pendiente.
-
-Para abrirlo en IntelliJ, Eclipse o NetBeans, importa la carpeta como proyecto Maven. Con Maven instalado puedes empaquetar y ejecutar así. Maven puede descargar sus plugins durante la primera compilación.
+Para IntelliJ, Eclipse o NetBeans, importa la carpeta como proyecto Maven. Con Maven instalado:
 
 ```text
 mvn package
 java -jar target/transformer-ds.jar demo
 ```
+
+## Comandos
+
+Todos se ejecutan desde la raíz del repositorio. Añade `--ds alumno` para usar las estructuras del equipo (sin la opción se usa la biblioteca estándar).
+
+| Qué quieres hacer | Comando |
+|---|---|
+| Compilar y generar el JAR | `java Compilar.java` |
+| Verificar las siete estructuras | `java -jar transformer-ds.jar verificar` |
+| Verificar una sola (`repo`, `cola`, `pila`, `abb`, `avl`, `arreglo`, `matriz`) | `java -jar transformer-ds.jar verificar --solo abb` |
+| Pruebas extra de `src/test` | `java CorrerPruebas.java` |
+| Experimento de alturas ABB frente a AVL | `java CorrerPruebas.java` y luego `java -cp "transformer-ds.jar;target/test-clases" ExperimentoAbbVsAvl` (en Linux y macOS usa `:` en lugar de `;`) |
+| Demo completa | `java -jar transformer-ds.jar demo --ds alumno` |
+| Entrenar | `java -jar transformer-ds.jar entrenar --ds alumno` |
+| Evaluar sobre test | `java -jar transformer-ds.jar evaluar --ds alumno` |
+| Predecir una frase | `java -jar transformer-ds.jar predecir --texto "pon una alarma para mañana a las siete"` |
+| Consola interactiva | `java -jar transformer-ds.jar consola --ds alumno` |
+| Verificar el motor de IA | `java -jar transformer-ds.jar verificar-motor` |
+| Reproducir el encoder base | `java -jar transformer-ds.jar preentrenar --corpus data/massive-es/pretrain.txt --base resultados/base.tds --epocas 8 --semilla 2026` |
+| Ayuda | `java -jar transformer-ds.jar ayuda` |
+
+`verificar` devuelve código de salida 2 mientras alguna estructura falle. `demo --ds alumno` se detiene si `verificar` no pasa.
+
+## Pruebas
+
+`java CorrerPruebas.java` compila `src/test` contra el JAR y ejecuta tres grupos:
+
+| Archivo | Qué cubre |
+|---|---|
+| `PruebasRepositorio` | Lista enlazada: vacía, duplicados, borrado de primero, medio y último |
+| `PruebasAbb` | ABB: los tres casos de borrado, raíz con sucesor inmediato y profundo, altura lineal, 50 000 nodos sin desbordar la pila, 20 000 operaciones aleatorias contra `TreeMap` |
+| `PruebasIntegracion` | Secuencia de sustentación con cola, pila, ABB y AVL, y coincidencia de ABB y AVL |
+
+Las pruebas de contrato de las siete estructuras son las de `verificar` (`app/VerificarEstructuras.java`).
 
 ## Dónde trabaja el equipo
 
@@ -43,26 +64,13 @@ Las rutas Java se encuentran bajo `src/main/java/utp/transformerds/`.
 
 | Carpeta o archivo | Contenido |
 |---|---|
-| `alumno/` | Siete clases con TODO. Aquí se implementan las estructuras. |
+| `alumno/` | Las siete estructuras del equipo. |
 | `ds/Estructuras.java` | Interfaces que conectan las implementaciones con el pipeline. |
 | `ds/Referencia.java` | Adaptadores de Java para ejecutar la demo desde el primer día. |
 | `ai/` | Tokenizador, Transformer, preentrenamiento, ajuste, predicción y evaluación provistos. |
 | `data/` en el código Java | Lectura de CSV, validación de particiones y preparación de MASSIVE. |
 | `data/massive-es/` en la raíz | Dataset preparado, corpus de preentrenamiento y licencia. |
 | `modelo/` | Encoder base entrenado y curva del preentrenamiento. |
-
-`--ds alumno` conecta las implementaciones del equipo. Puedes probar cada clase mientras avanzas.
-
-```text
-java Compilar.java
-java -jar transformer-ds.jar verificar --solo repo
-java -jar transformer-ds.jar verificar --solo avl
-java -jar transformer-ds.jar verificar
-java -jar transformer-ds.jar demo --ds alumno
-```
-
-[Contratos y casos límite](docs/CONTRATOS.md)  
-[Guía de entrega y sustentación](docs/ENTREGA.md)
 
 ## Ejecutar el pipeline por partes
 
@@ -99,7 +107,41 @@ salir
 | `confusion_matrix.csv` | En modo simple, fila real y columna predicha. En modo multi, TN, FP, FN y TP por clase. |
 | `predicciones.csv` | Etiquetas y puntuaciones por cada caso de prueba. |
 
-`entrenar` usa exclusivamente `train.csv` y `valid.csv`. Guarda la época con mayor macro-F1 de validación, con desempate por menor pérdida. `evaluar` comprueba que train y valid coincidan con el checkpoint y abre `test.csv`. Usa `--salida` para conservar corridas separadas.
+`entrenar` usa exclusivamente `train.csv` y `valid.csv`. Guarda la época con mayor macro-F1 de validación, con desempate por menor pérdida. `evaluar` comprueba que train y valid coincidan con el checkpoint y abre `test.csv`. Usa `--salida` para conservar corridas separadas. El checkpoint `modelo.tds` no se versiona (se regenera con `entrenar`); el resto de `resultados/` sí se sube como evidencia de la entrega.
+
+## Ensayo de la sustentación
+
+Con el modelo ya entrenado (`entrenar --ds alumno`), abre `java -jar transformer-ds.jar consola --ds alumno` y escribe una orden por línea:
+
+```text
+agregar pon una alarma para mañana a las siete
+agregar qué temperatura hará mañana en Madrid
+agregar reproduce una canción de rock
+estado
+procesar
+procesar
+frente
+ultimo
+buscar 1
+eliminar 1
+buscar 1
+orden
+estado
+salir
+```
+
+Resultado esperado: dos solicitudes procesadas, `frente` muestra `#3`, `ultimo` muestra `#2`, `buscar 1` encuentra el resultado, tras `eliminar 1` la búsqueda responde `Sin resultado.` y `orden` lista solo `#2`. La tabla paso a paso está en [docs/arquitectura.md](docs/arquitectura.md#guion-de-la-sustentación).
+
+## Flujo de trabajo en Git
+
+- `main` contiene la base estable. Solo se integra a `main` código que pasa `java -jar transformer-ds.jar verificar` y `java CorrerPruebas.java`.
+- Cada integrante trabaja en su rama: `persona-1`, `persona-2` y `persona-3-abb-integracion`.
+- Commits pequeños, con mensaje en el formato `tipo(ámbito): descripción` (`feat`, `test`, `docs`, `chore`, `fix`).
+- Antes de integrar: `java Compilar.java`, `verificar` y `CorrerPruebas`.
+
+## Documentación
+
+[Arquitectura](docs/arquitectura.md) · [Contratos y casos límite](docs/CONTRATOS.md) · [Guía de entrega y sustentación](docs/ENTREGA.md) · [TAD informal](docs/tad_informal.md) · [TAD formal](docs/tad_formal.md) · [Complejidad](docs/complejidad.md) · [Complejidad de la lista](docs/complejidad_lista.md) · [Pipeline de datos](docs/dataset_pipeline.md)
 
 ## Usar otro track aprobado
 
