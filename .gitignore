@@ -1,5 +1,23 @@
+# Compilación y empaquetado (se regeneran con: java Compilar.java)
 target/
-resultados/
+*.class
 *.jar
+
+# IDE y editores
 .idea/
 *.iml
+.vscode/
+.classpath
+.project
+.settings/
+nbproject/
+out/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Resultados: se versionan solo la evidencia liviana (CSV y JSON de la corrida).
+# Los checkpoints binarios se regeneran con entrenar y no se suben.
+resultados/*.tds
+resultados/*.log
