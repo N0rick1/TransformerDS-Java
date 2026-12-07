@@ -32,22 +32,41 @@ Los costos son del peor caso salvo que se indique otra cosa.
 - Una eliminación puede necesitar una rotación por nivel al subir, es decir O(h) = O(log n) rotaciones en el peor caso. Con el sucesor el costo total sigue siendo O(log n).
 - Espacio: O(n) nodos, cada uno con un entero extra para la altura. La recursión usa O(h) = O(log n) de pila.
 
-## Experimento: ABB vs AVL con IDs ascendentes
+## Experimento: ABB vs AVL
 
-Código: `src/test/java/ExperimentoAbbVsAvl.java`. Se insertan los IDs 1..n en orden ascendente.
+Código: `src/test/java/utp/transformerds/alumno/ExperimentoAbbVsAvl.java`. Usa las clases reales `IndiceAbb` (Persona 3) e `IndiceAvl` (Persona 4) y les inserta los mismos IDs.
 
-| n | altura ABB | altura AVL | ⌈log₂(n+1)⌉ (mínimo posible) |
+**Caso 1: IDs ascendentes (1, 2, 3, …), que es el caso real del proyecto.**
+
+| n | altura ABB | altura AVL | mínimo posible ⌈log₂(n+1)⌉ |
 |---|---|---|---|
 | 10 | 10 | 4 | 4 |
 | 100 | 100 | 7 | 7 |
 | 1000 | 1000 | 10 | 10 |
-| 10000 | 10000 | 14 | 14 |
+| 5000 | 5000 | 13 | 13 |
 
-- Con IDs ascendentes el ABB se degenera en una lista: altura = n, y buscar cuesta O(n).
-- El AVL queda con la altura mínima posible en estos casos (árbol casi completo).
-- Buscar los 5000 IDs en el ABB degenerado hizo 12 502 500 comparaciones (n(n+1)/2), frente a unas 5000·log₂(5000) ≈ 60 000 en el AVL (medido en un equipo concreto: ~30 ms contra ~2 ms; el tiempo varía según la máquina).
-- Los IDs de la aplicación son consecutivos y crecientes (1, 2, 3…), así que **este es el caso real del proyecto**, no un caso artificial.
-- Nota práctica: el ABB degenerado con n muy grande puede agotar la pila si el código es recursivo (StackOverflowError); el AVL no tiene ese problema.
+**Caso 2: IDs en orden aleatorio (control, semilla 42).**
+
+| n | altura ABB | altura AVL | mínimo posible |
+|---|---|---|---|
+| 10 | 5 | 4 | 4 |
+| 100 | 14 | 8 | 7 |
+| 1000 | 27 | 12 | 10 |
+| 5000 | 26 | 15 | 13 |
+
+- Con IDs ascendentes el ABB se degenera en una lista: altura = n y buscar cuesta O(n). El AVL queda en la altura mínima posible.
+- Con IDs aleatorios el ABB se defiende (altura cercana a 2·log₂ n), pero el AVL sigue siendo más bajo y siempre cumple h ≤ 1.44·log₂(n+2).
+- Como los IDs de la aplicación son consecutivos y crecientes, el ABB del proyecto trabaja en su peor caso. Por eso el AVL es la estructura adecuada para el índice.
+- Los tiempos de búsqueda que imprime el programa (microsegundos) dependen de la máquina y varían entre corridas; la comparación confiable es la de alturas.
+- Nota práctica: un ABB degenerado con n muy grande puede agotar la pila si el código es recursivo (`StackOverflowError`); el AVL no tiene ese problema.
+
+Cómo ejecutarlo (desde la raíz, después de `java Compilar.java` y `java CorrerPruebas.java`):
+
+```
+java -cp transformer-ds.jar:target/test-clases utp.transformerds.alumno.ExperimentoAbbVsAvl
+```
+
+En Windows el separador del classpath es `;` en lugar de `:`.
 
 ## Relación con el número de clases K
 
