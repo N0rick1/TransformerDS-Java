@@ -2,33 +2,28 @@
 
 **UTP · Algoritmos y Estructuras de Datos**
 
-Clasifica solicitudes de un asistente en español. El motor de IA está listo para ejecutar. El equipo implementa y conecta sus propias estructuras con los contratos del proyecto.
+Clasifica solicitudes de un asistente en español con un Transformer y las estructuras de datos del equipo.
 
-## Primer arranque
+## Primer arranque en Windows
 
-1. Descomprime el ZIP.
-2. Abre PowerShell, CMD o la terminal del IDE en la carpeta que contiene `transformer-ds.jar`.
-3. Comprueba que tienes Java 17 o superior y ejecuta la demo.
+1. Instala un **JDK 17 o superior**. Si lo instalaste en una carpeta personalizada, configura `JAVA_HOME` con la ruta del JDK o agrega su carpeta `bin` al `PATH`.
+2. En GitHub, descarga el proyecto con **Code → Download ZIP** y extrae todo el contenido.
+3. Abre la carpeta extraída y haz doble clic en **`Abrir-Interfaz.cmd`**. Desde la terminal de VS Code, puedes ejecutar `.\Abrir-Interfaz.cmd` en esa misma carpeta.
+4. Cuando aparezca la ventana, escribe «Pon una alarma para las siete» y pulsa **Detectar intención** o Enter. Puedes escribir otra frase en la misma ventana.
 
-```text
-java -version
-java -jar transformer-ds.jar demo
-```
+El lanzador genera `transformer-ds.jar` a partir del código fuente. En el primer arranque prepara `resultados/modelo.tds` con el encoder y el dataset incluidos, usando `--ds alumno --semilla 42`. Los siguientes arranques reutilizan ese archivo. El proceso funciona sin conexión y en CPU.
 
-La demo funciona sin conexión, en CPU. Carga el encoder preentrenado, ajusta sus pesos junto con la cabeza de clasificación, selecciona una época con validación y evalúa la prueba reservada. Luego pasa tres solicitudes por la cola y consulta el historial y los índices.
+## Verificar las estructuras y ejecutar la demo
 
-La corrida de referencia con semilla 42 obtuvo **91.79 % de exactitud** y **0.9167 de macro-F1** en los **280 casos** de prueba del subconjunto incluido. Son resultados de esa configuración y de seis intenciones.
-
-## Compilar al editar el código
-
-Usa un **JDK 17 o superior** y ejecuta desde esta misma carpeta. El proyecto utiliza la biblioteca estándar de Java.
+Abre una terminal en la raíz del proyecto con el JDK 17 o superior en el `PATH`.
 
 ```text
 java Compilar.java
 java -jar transformer-ds.jar verificar
+java -jar transformer-ds.jar demo --ds alumno --salida resultados/demo
 ```
 
-El ZIP incluye un JAR listo para la primera ejecución. `Compilar.java` lo reconstruye a partir del código fuente. Las siete pruebas de estructuras empiezan pendientes. Reportan una línea por estructura y código de salida 2 mientras quede alguna pendiente.
+El verificador debe mostrar `Estructuras aprobadas: 7/7`. La demo entrena y evalúa el modelo, procesa tres solicitudes en la cola y consulta el historial y los índices. Guarda sus archivos en `resultados/demo` para conservar el modelo de la interfaz.
 
 Para abrirlo en IntelliJ, Eclipse o NetBeans, importa la carpeta como proyecto Maven. Con Maven instalado puedes empaquetar y ejecutar así. Maven puede descargar sus plugins durante la primera compilación.
 
@@ -43,7 +38,7 @@ Las rutas Java se encuentran bajo `src/main/java/utp/transformerds/`.
 
 | Carpeta o archivo | Contenido |
 |---|---|
-| `alumno/` | Siete clases con TODO. Aquí se implementan las estructuras. |
+| `alumno/` | Implementaciones de las siete estructuras de datos del equipo. |
 | `ds/Estructuras.java` | Interfaces que conectan las implementaciones con el pipeline. |
 | `ds/Referencia.java` | Adaptadores de Java para ejecutar la demo desde el primer día. |
 | `ai/` | Tokenizador, Transformer, preentrenamiento, ajuste, predicción y evaluación provistos. |
@@ -51,36 +46,21 @@ Las rutas Java se encuentran bajo `src/main/java/utp/transformerds/`.
 | `data/massive-es/` en la raíz | Dataset preparado, corpus de preentrenamiento y licencia. |
 | `modelo/` | Encoder base entrenado y curva del preentrenamiento. |
 
-`--ds alumno` conecta las implementaciones del equipo. Puedes probar cada clase mientras avanzas.
+`--ds alumno` conecta las implementaciones del equipo. Usa `verificar --solo` para revisar una estructura por separado.
 
 ```text
-java Compilar.java
 java -jar transformer-ds.jar verificar --solo repo
 java -jar transformer-ds.jar verificar --solo avl
-java -jar transformer-ds.jar verificar
-java -jar transformer-ds.jar demo --ds alumno
 ```
 
 [Contratos y casos límite](docs/CONTRATOS.md)  
 [Guía de entrega y sustentación](docs/ENTREGA.md)
 
-## Abrir la interfaz en Windows
-
-Con un JDK 17 o superior en el PATH, abre `Abrir-Interfaz.cmd` desde el Explorador o ejecútalo desde la terminal. El lanzador compila el proyecto y carga `resultados/modelo.tds` desde la raíz. Escribe una solicitud en español y pulsa Enter o **Detectar intención**.
-
-Si falta el modelo, ejecuta estos comandos desde la raíz del proyecto. El entrenamiento usa el encoder y el dataset incluidos.
-
-```text
-java Compilar.java
-java -jar transformer-ds.jar entrenar
-.\Abrir-Interfaz.cmd
-```
-
 ## Ejecutar el pipeline por partes
 
 ```text
-java -jar transformer-ds.jar entrenar
-java -jar transformer-ds.jar evaluar
+java -jar transformer-ds.jar entrenar --ds alumno --semilla 42
+java -jar transformer-ds.jar evaluar --ds alumno
 java -jar transformer-ds.jar predecir --texto "pon una alarma para mañana a las siete"
 java -jar transformer-ds.jar consola
 ```
@@ -112,6 +92,8 @@ salir
 | `predicciones.csv` | Etiquetas y puntuaciones por cada caso de prueba. |
 
 `entrenar` usa exclusivamente `train.csv` y `valid.csv`. Guarda la época con mayor macro-F1 de validación, con desempate por menor pérdida. `evaluar` comprueba que train y valid coincidan con el checkpoint y abre `test.csv`. Usa `--salida` para conservar corridas separadas.
+
+Los CSV del dataset usan saltos de línea LF para que sus huellas SHA-256 sean iguales en el ZIP y en una copia de Git. La corrida con las estructuras del equipo y semilla 42 obtuvo **91.79 % de exactitud** y **0.9167 de macro-F1** en **280 casos**. Consulta la evidencia en [`results/`](results/) y los comandos de reproducción en [la documentación del pipeline](docs/dataset_pipeline.md#7-evaluación-del-modelo).
 
 ## Usar otro track aprobado
 

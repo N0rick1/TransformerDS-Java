@@ -123,16 +123,18 @@ prefabricadas para su almacenamiento.
 ## 7. Evaluación del modelo
 
 Se entrenó y evaluó el modelo con las estructuras del equipo (`--ds alumno`).
-Para la corrida se usó la implementación de `RepositorioEnlazado.java` de
-`origin/respaldo-main-local` (commit `994cbd2`).
 El ajuste usó la semilla 42, 960 muestras de entrenamiento, 191 de validación,
 14 épocas, lotes de 16 y una tasa de aprendizaje de 0.0015.
 
 ```sh
 java Compilar.java
-java -jar transformer-ds.jar entrenar --ds alumno --semilla 42 --salida results
-java -jar transformer-ds.jar evaluar --ds alumno --modelo results/modelo.tds --salida results
+java -jar transformer-ds.jar entrenar --ds alumno --semilla 42
+java -jar transformer-ds.jar evaluar --ds alumno
 ```
+
+La ejecución guarda sus archivos en `resultados/`. Los archivos de evidencia
+versionados en `results/` corresponden a la corrida con los CSV del repositorio
+en formato LF.
 
 El macro-F1 de validación subió de **0.0804** en la época 0 a **0.95324926**
 en la época 14. Se seleccionó la época 14 por obtener el mayor macro-F1 de

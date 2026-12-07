@@ -12,9 +12,9 @@
   "semilla": 42,
   "cambio_encoder_l2": 8.37764906,
   "sha256_base": "32b0069b3402b36019215f0738afd41734ac8f3d7aa5c10014626b17d22d0232",
-  "sha256_train": "b483ada262fa7abbd720cdefa5b29a1cbe23c7e80c39a35b04a5e12050b62d6c",
-  "sha256_valid": "73d025a6672adb5a850a760d76940383bcae68a93e09f6435542beb85ec89ead",
-  "sha256_test": "9690e4eab4eec3ba114dc54f479c6adf8058df1c536c8a210a503c491d7e9159",
+  "sha256_train": "080a6ecc7ac33ce6e125c69011b5a45d2a62b6e77c5a708ab53f3fb1066f78a8",
+  "sha256_valid": "bbf7655d4e4265a094c86ae75bd47fb61f6a495e55f3d16810133c09b82bafad",
+  "sha256_test": "fb735b3e6546ce965c93837bedc3d601978b03c42014e4607826409fc5b29d5f",
   "por_clase": [
     {"etiqueta": "alarm_set", "soporte": 40, "precision": 0.91891892, "recall": 0.85000000, "f1": 0.88311688},
     {"etiqueta": "calendar_set", "soporte": 48, "precision": 0.88461538, "recall": 0.95833333, "f1": 0.92000000},
