@@ -64,6 +64,18 @@ java -jar transformer-ds.jar demo --ds alumno
 [Contratos y casos límite](docs/CONTRATOS.md)  
 [Guía de entrega y sustentación](docs/ENTREGA.md)
 
+## Abrir la interfaz en Windows
+
+Con un JDK 17 o superior en el PATH, abre `Abrir-Interfaz.cmd` desde el Explorador o ejecútalo desde la terminal. El lanzador compila el proyecto y carga `resultados/modelo.tds` desde la raíz. Escribe una solicitud en español y pulsa Enter o **Detectar intención**.
+
+Si falta el modelo, ejecuta estos comandos desde la raíz del proyecto. El entrenamiento usa el encoder y el dataset incluidos.
+
+```text
+java Compilar.java
+java -jar transformer-ds.jar entrenar
+.\Abrir-Interfaz.cmd
+```
+
 ## Ejecutar el pipeline por partes
 
 ```text
