@@ -95,6 +95,12 @@ procesar
 
 En la interfaz escribe una frase como «Pon una alarma para las siete» y pulsa **Detectar intención** o Enter. Los comandos de la consola están más abajo, en [Comandos de la consola](#comandos-de-la-consola-y-archivos-de-resultados). La demo guarda sus archivos en `resultados/demo` para no pisar el modelo de la interfaz.
 
+#### Primer arranque en Windows
+
+1. En VS Code, abre la carpeta que contiene directamente `Abrir-Interfaz.cmd` y `Compilar.java`.
+2. Selecciona **Terminal → Nuevo terminal**.
+3. Ejecuta `.\Abrir-Interfaz.cmd`.
+
 ### 8. Alternativa con Maven
 
 Para abrirlo en IntelliJ, Eclipse o NetBeans, importa la carpeta como proyecto Maven. Desde la terminal, con Maven instalado:
