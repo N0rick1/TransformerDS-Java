@@ -1,8 +1,31 @@
 # TransformerDS · Proyecto final en Java
 
-**UTP · Algoritmos y Estructuras de Datos**
+Sistema que clasifica solicitudes de un asistente virtual en español (dataset MASSIVE es-ES) con un Transformer encoder, y que organiza todo el flujo con **estructuras de datos implementadas por el equipo**: lista enlazada, arreglo, matriz, cola, pila, ABB y AVL.
 
-Clasifica solicitudes de un asistente en español con un Transformer y las estructuras de datos del equipo.
+## Resultados
+
+Corrida con las estructuras del equipo (`--ds alumno`), semilla 42, sobre las 280 muestras de prueba:
+
+| Métrica | Valor |
+|---|---:|
+| Exactitud (test) | **91.79 %** (257 de 280) |
+| Macro-F1 (test) | **0.9167** |
+| Exactitud en validación (época 14) | 95.29 % |
+| Estructuras verificadas | 7/7 |
+| Pruebas de contrato | 24/24 · 68/68 · 21/21 |
+
+La clase con mejor F1 fue `email_sendemail` (0.9895) y la de menor F1 fue `cooking_recipe` (0.8542). Las confusiones más frecuentes fueron `alarm_set` → `calendar_set` y `weather_query` → `cooking_recipe`. El análisis completo está en [Dataset y pipeline, sección 7](docs/dataset_pipeline.md#7-evaluación-del-modelo) y la evidencia en [`results/`](results/).
+
+## Integrantes y aportes
+
+| Integrante | Aporte principal |
+|---|---|
+| _Nombre 1_ | _Completar: p. ej. `RepositorioEnlazado`, TAD informal y formal, complejidad de la lista_ |
+| _Nombre 2_ | _Completar: p. ej. pipeline, evaluación y resultados de la corrida con semilla 42_ |
+| _Nombre 3_ | _Completar: p. ej. `IndiceAbb`_ |
+| _Nombre 4_ | _Completar: p. ej. `IndiceAvl`, complejidad y experimento ABB vs AVL_ |
+
+Los cambios de cada integrante se pueden identificar en el historial de commits ([`commits.txt`](commits.txt) y [`detalle_commits.txt`](detalle_commits.txt)).
 
 ## Primer arranque en Windows
 
@@ -32,7 +55,63 @@ mvn package
 java -jar target/transformer-ds.jar demo
 ```
 
-## Dónde trabaja el equipo
+## Estructuras de datos del equipo
+
+Las implementaciones están en `src/main/java/utp/transformerds/alumno/` y se conectan al pipeline con `--ds alumno`.
+
+| Estructura | Clase | Para qué se usa | Costo principal |
+|---|---|---|---|
+| Lista enlazada | `RepositorioEnlazado` | Repositorio de muestras del dataset | buscar / eliminar O(n) |
+| Arreglo unidimensional | `ArregloEtiquetas` | Codificación de etiquetas por clase | codificar O(m·K) |
+| Matriz bidimensional | `MatrizConfusion` | Matriz de confusión (modo simple y multi) | registrar O(1) simple, O(K) multi |
+| Cola FIFO | `ColaInferencia` | Solicitudes pendientes de procesar | O(1) |
+| Pila LIFO | `PilaHistorial` | Historial de resultados | O(1) |
+| ABB | `IndiceAbb` | Índice de resultados por ID | O(h), O(n) en el peor caso |
+| AVL | `IndiceAvl` | Índice de resultados por ID | O(log n) siempre |
+
+`Alumno.java` conecta estas clases con las interfaces de `ds/Estructuras.java`. La tabla completa de complejidad, con justificación por operación, está en [`docs/complejidad.md`](docs/complejidad.md).
+
+### ABB vs AVL
+
+Los IDs de las solicitudes son consecutivos y crecientes, que es el peor caso del ABB. El experimento `ExperimentoAbbVsAvl` inserta los mismos IDs en ambos árboles y compara alturas:
+
+| n (IDs ascendentes) | Altura ABB | Altura AVL |
+|---:|---:|---:|
+| 10 | 10 | 4 |
+| 100 | 100 | 7 |
+| 1000 | 1000 | 10 |
+| 5000 | 5000 | 13 |
+
+El ABB se degenera en una lista (altura = n) y el AVL queda en la altura mínima posible. Por eso el AVL es la estructura adecuada para el índice. Con IDs aleatorios (control) el ABB se defiende mejor, pero el AVL sigue siendo más bajo. Los tiempos que imprime el programa dependen de la máquina; la comparación confiable es la de alturas. Más detalle en [`docs/complejidad.md`](docs/complejidad.md#experimento-abb-vs-avl).
+
+```text
+java -cp transformer-ds.jar src/test/java/utp/transformerds/alumno/ExperimentoAbbVsAvl.java
+```
+
+## Pruebas
+
+`verificar` ejecuta una comprobación rápida de las siete estructuras. Además, hay pruebas de contrato más detalladas en `src/test/java/utp/transformerds/alumno/`. Son programas con `main`, así que se ejecutan con el JAR ya generado por `java Compilar.java`:
+
+```text
+java -cp transformer-ds.jar src/test/java/utp/transformerds/alumno/PruebasRepositorio.java
+java -cp transformer-ds.jar src/test/java/utp/transformerds/alumno/PruebasEstructuras.java
+java -cp transformer-ds.jar src/test/java/utp/transformerds/alumno/PruebasIndices.java
+```
+
+| Archivo | Qué cubre | Resultado |
+|---|---|---|
+| `PruebasRepositorio` | Lista enlazada: inserción, búsqueda, eliminación, casos límite | 21/21 |
+| `PruebasEstructuras` | Arreglo, matriz (simple y multi), cola y pila | 24/24 |
+| `PruebasIndices` | ABB y AVL, incluyendo 20 000 IDs ascendentes sin `StackOverflow` | 68/68 |
+
+Para revisar una sola estructura con el verificador:
+
+```text
+java -jar transformer-ds.jar verificar --solo repo
+java -jar transformer-ds.jar verificar --solo avl
+```
+
+## Estructura del repositorio
 
 Las rutas Java se encuentran bajo `src/main/java/utp/transformerds/`.
 
@@ -40,21 +119,27 @@ Las rutas Java se encuentran bajo `src/main/java/utp/transformerds/`.
 |---|---|
 | `alumno/` | Implementaciones de las siete estructuras de datos del equipo. |
 | `ds/Estructuras.java` | Interfaces que conectan las implementaciones con el pipeline. |
-| `ds/Referencia.java` | Adaptadores de Java para ejecutar la demo desde el primer día. |
-| `ai/` | Tokenizador, Transformer, preentrenamiento, ajuste, predicción y evaluación provistos. |
+| `ds/Referencia.java` | Adaptadores de referencia de Java, útiles para comparar contra las del equipo. |
+| `ai/` | Tokenizador, Transformer, preentrenamiento, ajuste, predicción y evaluación. |
 | `data/` en el código Java | Lectura de CSV, validación de particiones y preparación de MASSIVE. |
+| `app/` | Línea de comandos, consola de inferencia, interfaz gráfica y verificadores. |
+| `src/test/java/` | Pruebas de contrato y experimento ABB vs AVL. |
 | `data/massive-es/` en la raíz | Dataset preparado, corpus de preentrenamiento y licencia. |
 | `modelo/` | Encoder base entrenado y curva del preentrenamiento. |
+| `results/` | Evidencia de la corrida con semilla 42. |
+| `docs/` | Documentación del proyecto (ver abajo). |
 
-`--ds alumno` conecta las implementaciones del equipo. Usa `verificar --solo` para revisar una estructura por separado.
+## Documentación
 
-```text
-java -jar transformer-ds.jar verificar --solo repo
-java -jar transformer-ds.jar verificar --solo avl
-```
-
-[Contratos y casos límite](docs/CONTRATOS.md)  
-[Guía de entrega y sustentación](docs/ENTREGA.md)
+| Documento | Contenido |
+|---|---|
+| [Dataset y pipeline](docs/dataset_pipeline.md) | Dataset MASSIVE, justificación, encoder, pipeline, evaluación e interpretación de errores. |
+| [TAD informal](docs/tad_informal.md) | Propósito, datos, operaciones y decisiones de diseño de `RepositorioMuestras`. |
+| [TAD formal](docs/tad_formal.md) | Invariantes, especificación de operaciones y trazabilidad con las pruebas. |
+| [Complejidad](docs/complejidad.md) | Big O de todas las estructuras y experimento ABB vs AVL. |
+| [Complejidad de la lista](docs/complejidad_lista.md) | Costo en tiempo y memoria de `RepositorioEnlazado` y alternativas. |
+| [Contratos y casos límite](docs/CONTRATOS.md) | Comportamiento esperado de cada estructura. |
+| [Guía de entrega y sustentación](docs/ENTREGA.md) | Hitos, arquitectura a sustentar y criterios de evaluación. |
 
 ## Ejecutar el pipeline por partes
 
@@ -93,7 +178,7 @@ salir
 
 `entrenar` usa exclusivamente `train.csv` y `valid.csv`. Guarda la época con mayor macro-F1 de validación, con desempate por menor pérdida. `evaluar` comprueba que train y valid coincidan con el checkpoint y abre `test.csv`. Usa `--salida` para conservar corridas separadas.
 
-Los CSV del dataset usan saltos de línea LF para que sus huellas SHA-256 sean iguales en el ZIP y en una copia de Git. La corrida con las estructuras del equipo y semilla 42 obtuvo **91.79 % de exactitud** y **0.9167 de macro-F1** en **280 casos**. Consulta la evidencia en [`results/`](results/) y los comandos de reproducción en [la documentación del pipeline](docs/dataset_pipeline.md#7-evaluación-del-modelo).
+Los CSV del dataset usan saltos de línea LF para que sus huellas SHA-256 sean iguales en el ZIP y en una copia de Git. Los archivos versionados en [`results/`](results/) son la evidencia de la corrida con las estructuras del equipo y semilla 42; los comandos para reproducirla están en [la documentación del pipeline](docs/dataset_pipeline.md#7-evaluación-del-modelo).
 
 ## Usar otro track aprobado
 
@@ -118,6 +203,10 @@ java -jar transformer-ds.jar verificar-motor
 java -jar transformer-ds.jar ayuda
 ```
 
-El encoder y el vocabulario están diseñados para clasificación de textos cortos. La demo es un punto de partida para medir el pipeline y justificar las estructuras del sistema.
+## Limitaciones
 
-Referencias del diseño [Attention Is All You Need](https://arxiv.org/abs/1706.03762) · [BERT y modelado de lenguaje enmascarado](https://arxiv.org/abs/1810.04805).
+El encoder y el vocabulario están diseñados para clasificación de textos cortos con seis intenciones. Con una sola capa, dimensión 24 y 960 muestras de entrenamiento, el modelo falla sobre todo cuando la frase no contiene la palabra clave de su clase (por ejemplo, consultas del clima formuladas de forma indirecta). Es un punto de partida para medir el pipeline y justificar las estructuras del sistema, no un modelo de producción.
+
+## Referencias
+
+[Attention Is All You Need](https://arxiv.org/abs/1706.03762) · [BERT y modelado de lenguaje enmascarado](https://arxiv.org/abs/1810.04805) · [MASSIVE (Amazon)](https://github.com/alexa/massive)
