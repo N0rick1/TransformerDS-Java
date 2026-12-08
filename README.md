@@ -1,5 +1,6 @@
 # TransformerDS · Proyecto final en Java
 
+
 Sistema que clasifica solicitudes de un asistente virtual en español (dataset MASSIVE es-ES) con un Transformer encoder, y que organiza todo el flujo con **estructuras de datos implementadas por el equipo**: lista enlazada, arreglo, matriz, cola, pila, ABB y AVL.
 
 ## Resultados
@@ -16,44 +17,104 @@ Corrida con las estructuras del equipo (`--ds alumno`), semilla 42, sobre las 28
 
 La clase con mejor F1 fue `email_sendemail` (0.9895) y la de menor F1 fue `cooking_recipe` (0.8542). Las confusiones más frecuentes fueron `alarm_set` → `calendar_set` y `weather_query` → `cooking_recipe`. El análisis completo está en [Dataset y pipeline, sección 7](docs/dataset_pipeline.md#7-evaluación-del-modelo) y la evidencia en [`results/`](results/).
 
-## Integrantes y aportes
+## Instalación y ejecución
 
-| Integrante | Aporte principal |
+El proyecto está hecho en Java puro: no necesita instalar librerías, ni conexión a internet, ni GPU. Funciona en Windows, macOS y Linux.
+
+### 1. Requisitos
+
+| Requisito | Detalle |
 |---|---|
-| _Nombre 1_ | _Completar: p. ej. `RepositorioEnlazado`, TAD informal y formal, complejidad de la lista_ |
-| _Nombre 2_ | _Completar: p. ej. pipeline, evaluación y resultados de la corrida con semilla 42_ |
-| _Nombre 3_ | _Completar: p. ej. `IndiceAbb`_ |
-| _Nombre 4_ | _Completar: p. ej. `IndiceAvl`, complejidad y experimento ABB vs AVL_ |
+| **JDK 17 o superior** | Debe ser un **JDK completo** (con `javac`), no solo el JRE. Compruébalo con `java -version` y `javac -version`. |
+| Entorno de escritorio | Solo para la interfaz gráfica. La consola y los comandos funcionan en cualquier terminal. |
+| Maven (opcional) | Solo si prefieres compilar con `mvn package` o importar el proyecto en un IDE. |
 
-Los cambios de cada integrante se pueden identificar en el historial de commits ([`commits.txt`](commits.txt) y [`detalle_commits.txt`](detalle_commits.txt)).
+Si instalaste el JDK en una carpeta personalizada, configura `JAVA_HOME` con la ruta del JDK o agrega su carpeta `bin` al `PATH`.
 
-## Primer arranque en Windows
+### 2. Obtener el proyecto
 
-1. Instala un **JDK 17 o superior**. Si lo instalaste en una carpeta personalizada, configura `JAVA_HOME` con la ruta del JDK o agrega su carpeta `bin` al `PATH`.
-2. En GitHub, descarga el proyecto con **Code → Download ZIP** y extrae todo el contenido.
-3. Abre la carpeta extraída y haz doble clic en **`Abrir-Interfaz.cmd`**. Desde la terminal de VS Code, puedes ejecutar `.\Abrir-Interfaz.cmd` en esa misma carpeta.
-4. Cuando aparezca la ventana, escribe «Pon una alarma para las siete» y pulsa **Detectar intención** o Enter. Puedes escribir otra frase en la misma ventana.
+Con Git:
 
-El lanzador genera `transformer-ds.jar` a partir del código fuente. En el primer arranque prepara `resultados/modelo.tds` con el encoder y el dataset incluidos, usando `--ds alumno --semilla 42`. Los siguientes arranques reutilizan ese archivo. El proceso funciona sin conexión y en CPU.
+```text
+git clone <ENLACE-DEL-REPOSITORIO>
+cd TransformerDS-Java
+```
 
-## Verificar las estructuras y ejecutar la demo
+O sin Git: en GitHub pulsa **Code → Download ZIP** y extrae todo el contenido. Abre la terminal dentro de la carpeta extraída, la que contiene `Compilar.java` y `src/`.
 
-Abre una terminal en la raíz del proyecto con el JDK 17 o superior en el `PATH`.
+### 3. Compilar
 
 ```text
 java Compilar.java
-java -jar transformer-ds.jar verificar
-java -jar transformer-ds.jar demo --ds alumno --salida resultados/demo
 ```
 
-El verificador debe mostrar `Estructuras aprobadas: 7/7`. La demo entrena y evalúa el modelo, procesa tres solicitudes en la cola y consulta el historial y los índices. Guarda sus archivos en `resultados/demo` para conservar el modelo de la interfaz.
+Genera `transformer-ds.jar` en la raíz del proyecto. Los comandos siguientes se ejecutan desde esa misma carpeta, porque las rutas del dataset y del modelo base (`data/massive-es`, `modelo/base.tds`) son relativas.
 
-Para abrirlo en IntelliJ, Eclipse o NetBeans, importa la carpeta como proyecto Maven. Con Maven instalado puedes empaquetar y ejecutar así. Maven puede descargar sus plugins durante la primera compilación.
+### 4. Verificar las estructuras
+
+```text
+java -jar transformer-ds.jar verificar
+```
+
+Debe terminar con `Estructuras aprobadas: 7/7`.
+
+### 5. Entrenar el modelo
+
+```text
+java -jar transformer-ds.jar entrenar --ds alumno --semilla 42
+```
+
+Ajusta el Transformer con `train.csv` y `valid.csv`, usando las estructuras del equipo (`--ds alumno`), y guarda `resultados/modelo.tds`. Suele tardar pocos segundos en CPU. La semilla por defecto ya es 42, así que `--semilla 42` es opcional.
+
+El repositorio **no incluye el modelo ajustado**: solo trae el encoder base (`modelo/base.tds`) y la evidencia versionada en `results/`. El modelo ajustado se genera con este comando en la carpeta `resultados/`, que Git ignora, así que no modifica `results/`. Es obligatorio para la interfaz, `predecir` y `consola`, que cargan `resultados/modelo.tds`; si falta, la interfaz avisa `Falta resultados/modelo.tds` y `predecir` y `consola` no pueden abrir el modelo.
+
+### 6. Evaluar
+
+```text
+java -jar transformer-ds.jar evaluar --ds alumno
+```
+
+Abre `test.csv` y debe imprimir `TEST | 280 casos | exactitud 91.79% | macro-F1 0.9167`. Esos valores coinciden con los archivos de [`results/`](results/): con la semilla 42 la corrida es reproducible.
+
+### 7. Usar el sistema
+
+| Forma de uso | Comando |
+|---|---|
+| Interfaz gráfica en **Windows** (compila, entrena si falta el modelo y abre la ventana) | doble clic en `Abrir-Interfaz.cmd`, o `.\Abrir-Interfaz.cmd` en la terminal |
+| Interfaz gráfica en **macOS o Linux** (después de los pasos 3 y 5) | `java -cp transformer-ds.jar utp.transformerds.app.Ventana` |
+| Clasificar una frase desde la terminal | `java -jar transformer-ds.jar predecir --texto "pon una alarma para las siete"` |
+| Consola de inferencia con cola, pila y árboles | `java -jar transformer-ds.jar consola --ds alumno` |
+| Demostración completa (entrena, evalúa y procesa tres solicitudes) | `java -jar transformer-ds.jar demo --ds alumno --salida resultados/demo` |
+
+Ejemplo rápido en la consola (escribe cada línea y pulsa Enter):
+
+```text
+agregar pon una alarma a las siete de la mañana
+procesar
+```
+
+En la interfaz escribe una frase como «Pon una alarma para las siete» y pulsa **Detectar intención** o Enter. Los comandos de la consola están más abajo, en [Comandos de la consola](#comandos-de-la-consola-y-archivos-de-resultados). La demo guarda sus archivos en `resultados/demo` para no pisar el modelo de la interfaz.
+
+### 8. Alternativa con Maven
+
+Para abrirlo en IntelliJ, Eclipse o NetBeans, importa la carpeta como proyecto Maven. Desde la terminal, con Maven instalado:
 
 ```text
 mvn package
-java -jar target/transformer-ds.jar demo
+java -jar target/transformer-ds.jar demo --ds alumno
 ```
+
+Maven puede descargar sus plugins durante la primera compilación.
+
+### Solución de problemas
+
+| Problema | Qué hacer |
+|---|---|
+| `release version 17 not supported` o `javac` no se encuentra | Tienes un JRE o un JDK anterior. Instala un JDK 17 o superior y revisa `JAVA_HOME` y el `PATH`. |
+| `Falta resultados/modelo.tds` | Aún no entrenaste el modelo: ejecuta el paso 5. |
+| `Error: Comando desconocido` o rutas de datos que no se encuentran | Ejecuta los comandos desde la raíz del proyecto, donde están `Compilar.java` y `data/`. |
+| La ventana no se abre (servidor o conexión remota sin pantalla) | Usa `predecir` o `consola`, que funcionan en terminal. |
+| Los acentos se ven como `?` en la terminal de Windows | Ejecuta `chcp 65001` antes de los comandos. |
 
 ## Estructuras de datos del equipo
 
@@ -141,16 +202,11 @@ Las rutas Java se encuentran bajo `src/main/java/utp/transformerds/`.
 | [Contratos y casos límite](docs/CONTRATOS.md) | Comportamiento esperado de cada estructura. |
 | [Guía de entrega y sustentación](docs/ENTREGA.md) | Hitos, arquitectura a sustentar y criterios de evaluación. |
 
-## Ejecutar el pipeline por partes
+## Comandos de la consola y archivos de resultados
 
-```text
-java -jar transformer-ds.jar entrenar --ds alumno --semilla 42
-java -jar transformer-ds.jar evaluar --ds alumno
-java -jar transformer-ds.jar predecir --texto "pon una alarma para mañana a las siete"
-java -jar transformer-ds.jar consola
-```
+Los comandos `entrenar`, `evaluar`, `predecir` y `consola` se explican en [Instalación y ejecución](#instalación-y-ejecución). `java -jar transformer-ds.jar ayuda` lista todos los comandos y sus opciones.
 
-En la consola escribe una orden por línea. Las solicitudes se procesan en el orden en que entraron. Cada resultado se apila y se registra por ID en ambos árboles.
+Con `consola` en marcha, escribe una orden por línea. Las solicitudes se procesan en el orden en que entraron. Cada resultado se apila y se registra por ID en ambos árboles.
 
 ```text
 agregar qué temperatura hará mañana en Madrid
@@ -209,4 +265,4 @@ El encoder y el vocabulario están diseñados para clasificación de textos cort
 
 ## Referencias
 
-[Attention Is All You Need](https://arxiv.org/abs/1706.03762) · [BERT y modelado de lenguaje enmascarado](https://arxiv.org/abs/1810.04805) · [MASSIVE (Amazon)](https://github.com/alexa/massive)
+[Attention Is All You Need](https://arxiv.org/abs/1706.03762) · [BERT y modelado de lenguaje enmascarado](https://arxiv.org/abs/1810.04805) · [MASSIVE (Amazon)](https://github.com/alexa/massive) Need](https://arxiv.org/abs/1706.03762) · [BERT y modelado de lenguaje enmascarado](https://arxiv.org/abs/1810.04805) · [MASSIVE (Amazon)](https://github.com/alexa/massive)
