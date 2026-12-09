@@ -34,8 +34,6 @@ Los costos son del peor caso salvo que se indique otra cosa.
 
 ## Experimento: ABB vs AVL
 
-Código: `src/test/java/utp/transformerds/alumno/ExperimentoAbbVsAvl.java`. Usa las clases reales `IndiceAbb` (Persona 3) e `IndiceAvl` (Persona 4) y les inserta los mismos IDs.
-
 **Caso 1: IDs ascendentes (1, 2, 3, …), que es el caso real del proyecto.**
 
 | n | altura ABB | altura AVL | mínimo posible ⌈log₂(n+1)⌉ |
